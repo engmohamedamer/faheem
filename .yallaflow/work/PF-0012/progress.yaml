@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:08:46.710Z",
+      "completedAt": "2026-12-10T14:08:46.710Z",
+      "summary": "Intent discovery. Voice: VOICES list of 8 in server/config.ts, FAHEEM_VOICE default, chosen in the settings drawer (web/src/App.tsx Settings) and kept in browser localStorage, sent with the 'start' WS message (server/main.ts). User name: FAHEEM_USER_NAME env via config.userName -> persona.ts userRefs. Prompt: systemPrompt() in server/live/persona.ts, rebuilt per session through the prompt() callback in LiveBridge.start(), so settings saved in the DB apply from the next session naturally. Storage: SQLite settings key/value table with getSetting/setSetting (server/db.ts); fake mode uses faheem-test.sqlite. HTTP routes plug in via extensions.ts routes. UI: drawer pattern (.drawer) and concept-B palette in web/src/style.css. No existing TTS/sample code; @google/genai Live is the only Gemini audio path in the repo.",
+      "evidence": [
+        "server/config.ts",
+        "server/db.ts",
+        "server/main.ts",
+        "server/live/persona.ts",
+        "server/extensions.ts",
+        "web/src/App.tsx",
+        "web/src/style.css"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:16:48.984Z",
+      "completedAt": "2026-12-10T14:16:48.984Z",
+      "summary": "Developer answered Q-001..Q-004 in the console: Studio name overrides FAHEEM_USER_NAME (env is only the default); voice sample = one short Live session per voice with the conversation model, generated only when the user taps «اسمع», cached on disk and never regenerated, fake in tests; styles هادي (current behaviour, default) / مرح / رسمي as proposed; voice persisted in SQLite replacing the drawer select and localStorage, never-rules one per line up to 20 x 200 chars as extra restrictions only; the existing 8 voices are enough.",
+      "evidence": [
+        ".yallaflow/work/PF-0012/questions.yaml"
+      ]
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:17:39.909Z",
+      "completedAt": "2026-12-10T14:17:39.909Z",
+      "summary": "Reuse the settings key/value table (key 'persona' JSON), new server/personaSettings.ts and server/voiceSamples.ts (injected generator: Live one-shot or fake tone; on-disk WAV cache per voice, separate test dir, in-flight dedupe, atomic write, VOICES whitelist), routes in extensions.ts, session voice and prompt from the saved persona in main.ts, PersonaStudio.tsx page in the concept-B design. Rejected: separate TTS model, pre-generating all samples, a new table.",
+      "evidence": [
+        "server/db.ts",
+        "server/extensions.ts",
+        "server/live/persona.ts",
+        ".yallaflow/work/PF-0012/questions.yaml"
+      ]
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:17:51.218Z",
+      "completedAt": "2026-12-10T14:17:51.218Z",
+      "summary": "Specification in work.md: REQ-001..REQ-006 with AC-001..AC-012 (voice choice with on-demand cached Live sample, three styles with هادي = today's prompt, Studio name over FAHEEM_USER_NAME, never-rules 20x200 as extra restrictions, SQLite persistence applied from the next session, concept-B page and tests with no real Gemini call).",
+      "evidence": [
+        ".yallaflow/work/PF-0012/work.md",
+        ".yallaflow/work/PF-0012/requirements.yaml"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:21:12.427Z",
+      "completedAt": "2026-12-10T14:21:12.427Z",
+      "summary": "Plan in work.md (Implementation Plan): 1 personaSettings.ts, 2 persona.ts prompt from settings (هادي byte-identical), 3 voiceSamples.ts cache plus Live/fake generators, 4 routes in extensions.ts, 5 main.ts session voice/prompt from the saved persona, 6 PersonaStudio.tsx plus drawer button plus CSS, 7 tests per module plus routes, 8 verification with npm test/typecheck/build and a FAHEEM_FAKE_GOOGLE curl smoke test, no Gemini call. Samples under config.dataDir outside Git, per the spec approval note.",
+      "evidence": [
+        ".yallaflow/work/PF-0012/work.md"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:26:30.376Z",
+      "completedAt": "2026-12-10T14:26:30.376Z",
+      "summary": "Added server/personaSettings.ts (defaults, validation 20x200 rules / 40-char name / VOICES / 3 styles, load/save JSON in settings key 'persona', Studio name over FAHEEM_USER_NAME), server/voiceSamples.ts (VoiceSamples on-disk WAV cache per voice, in-flight dedupe, temp+rename, VOICES whitelist; Live one-shot generator with 20 s timeout; fake tone generator; samples under dataDir, separate test folder). persona.ts builds the prompt from the settings (هادي adds nothing), extensions.ts personaRoute (GET/PUT /api/persona, GET /api/voices/<v>/sample; fake generator under FAHEEM_FAKE_GOOGLE), main.ts session voice/prompt/status from the saved persona. Web: PersonaStudio.tsx page, settings drawer button replaces the voice select, localStorage voice removed, .studio styles. Tests: personaSettings, voiceSamples, personaRoute, persona prompt.",
+      "evidence": [
+        "server/personaSettings.ts",
+        "server/voiceSamples.ts",
+        "server/live/persona.ts",
+        "server/extensions.ts",
+        "server/main.ts",
+        "web/src/components/PersonaStudio.tsx",
+        "web/src/App.tsx",
+        "web/src/style.css",
+        "web/src/useFaheem.ts"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:26:57.602Z",
+      "completedAt": "2026-12-10T14:26:57.602Z",
+      "summary": "Fresh: npm test 66/66 (V-001), typecheck (V-002), build (V-003), fake-mode server smoke on port 4791 with no Gemini key: persona GET/PUT/400, status reflects saved voice+name, Kore sample generated once and served identically twice as 24 kHz mono WAV under <dataDir>/voice-samples-test, unknown voice and traversal 404 (V-004); headless Chrome at 1366x768: Studio opens from the drawer, fits the viewport (scrollHeight 768), «اسمع» produced Leda.wav, saving مرح shows the saved message, no page errors (V-005). Real Live generator not run (limitation).",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-002",
+        "verification:V-003",
+        "verification:V-004",
+        "verification:V-005"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:27:25.351Z",
+      "completedAt": "2026-12-10T14:27:25.351Z",
+      "summary": "12/12 acceptance criteria satisfied, 3 unrequested behaviours accepted with reasons; the Live generator path is assessed from code only (limitation).",
+      "evidence": [
+        ".yallaflow/work/PF-0012/convergence.yaml"
+      ]
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-10T14:27:40.185Z",
+      "completedAt": "2026-12-10T14:27:40.185Z",
+      "summary": "Reviewed the full diff against the approved spec: no blocking issue. Checked: default prompt byte-identical (tested); never-rules can only add restrictions and come after the approval rules; file paths only from the VOICES whitelist; atomic sample writes; a late Live session after a timeout is closed; PUT /api/persona needs a CORS preflight, which the server never grants, so other sites cannot change settings. Non-blocking notes: (1) like the existing /api routes, GET /api/voices/<v>/sample has no Origin check, so a page open in the browser could trigger at most one paid generation per voice (8 in total, then cached); (2) a stored persona whose voice later leaves VOICES falls back entirely to the defaults rather than per field. No unrelated changes.",
+      "evidence": [
+        "server/voiceSamples.ts",
+        "server/extensions.ts",
+        "server/personaSettings.ts",
+        "server/live/persona.ts",
+        "web/src/components/PersonaStudio.tsx"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-10T14:27:40.185Z"
+}

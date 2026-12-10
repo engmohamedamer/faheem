@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T23:05:00.751Z",
+      "completedAt": "2026-12-09T23:05:00.751Z",
+      "summary": "LiveBridge.text() and notify() call this.session?.sendClientContent; session is assigned only after ai.live.connect resolves in start() and is replaced during reconnect(), so anything sent before/between is dropped without error. First real run on 2026-12-10: the first typed turn right after start got no reply and no tool call."
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-09T23:05:56.056Z",
+      "completedAt": "2026-12-09T23:05:56.056Z",
+      "summary": "Reproduced 2/2 (typed turn sent right after start: no transcript, no tool call). Root cause: LiveBridge.text()/notify() use this.session?.sendClientContent, and this.session is only set when ai.live.connect resolves (and is replaced on reconnect), so early content is dropped with no error. Fix plan: queue client content until the server's setupComplete arrives, mark not-ready at every (re)connect, flush in order.",
+      "evidence": [
+        "server/live/session.ts",
+        "runtime:2026-12-10 repro script sending {type:text} immediately after {type:start}: 2/2 runs said=[] tools=[]"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T23:10:32.624Z",
+      "completedAt": "2026-12-09T23:10:41.581Z",
+      "summary": "Queue fix unchanged; session.test.ts now asserts the empty case with sent.length so it type-checks."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T23:11:06.802Z",
+      "completedAt": "2026-12-09T23:11:06.802Z",
+      "summary": "Fresh run after reopen: 43 unit tests, tsc --noEmit, build and the early-text reproduction (answered) all passed; the earlier failed tsc run V-002 stays in the ledger."
+    }
+  },
+  "rulings": [],
+  "history": [
+    {
+      "skill": "implementation",
+      "from": "completed",
+      "to": "in_progress",
+      "reason": "Verification V-002 (tsc --noEmit) failed on server/session.test.ts (assert.deepEqual on an empty array literal typed never) and the item was finished anyway; fix the test typing and verify again",
+      "changedAt": "2026-12-09T23:10:32.624Z"
+    },
+    {
+      "skill": "verification",
+      "from": "completed",
+      "to": "pending",
+      "reason": "Reopened to implementation: Verification V-002 (tsc --noEmit) failed on server/session.test.ts (assert.deepEqual on an empty array literal typed never) and the item was finished anyway; fix the test typing and verify again",
+      "changedAt": "2026-12-09T23:10:32.624Z"
+    }
+  ],
+  "updatedAt": "2026-12-09T23:11:06.802Z"
+}

@@ -1,0 +1,26 @@
+
+> faheem@0.1.0 test
+> node --import tsx --test --test-reporter=spec 'server/**/*.test.ts'
+
+(node:778045) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ spoken approval: Egyptian yes words approve, no words do not (2.476864ms)
+✔ the model cannot approve without the user speaking after the proposal (3.900248ms)
+✔ an action runs at most once, even with a repeated approval (1.544363ms)
+✔ a rejected action cannot be approved later (1.515704ms)
+✔ conflicts: overlapping meetings are reported once with the overlap window (2.609496ms)
+✔ conflicts: back-to-back, all-day and free (transparent) events do not conflict (0.41117ms)
+✔ free windows: finds the gap after 4 pm when busy 9-16 (1.586459ms)
+✔ free windows: skips gaps shorter than the duration and merges overlaps (0.378043ms)
+✔ ceilQuarter rounds up to 15 minutes (0.432767ms)
+✔ Cairo local time converts both ways (winter, UTC+2) (42.961026ms)
+✔ Cairo summer time is UTC+3 (0.958949ms)
+✔ dayRange spans local midnight to midnight (1.890393ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 307.455313

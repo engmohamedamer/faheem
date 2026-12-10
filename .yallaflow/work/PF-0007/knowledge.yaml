@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "integration",
+      "source": "implementation-runtime",
+      "summary": "Faheem reads his own development state read-only: development_status runs yallaflow snapshot --json and git log via execFile (no shell, 15 s timeout) in FAHEEM_YALLAFLOW_PROJECT (default ~/demo/faheem) and shows a progress card.",
+      "evidence": [
+        "server/tools/yallaflow.ts",
+        "server/yallaflow.test.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T20:04:06.387Z",
+      "factId": "CTX-0006",
+      "promotedAt": "2026-12-09T20:04:06.555Z",
+      "target": "context/integrations.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T20:04:06.555Z",
+  "reviewedAt": "2026-12-09T20:04:06.555Z"
+}

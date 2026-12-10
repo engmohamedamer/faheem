@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "faheem",
+    "kind": "greenfield",
+    "root": ".",
+    "origin": {
+      "createdBy": "yallaflow new",
+      "generator": null,
+      "template": "empty",
+      "stack": [
+        "TypeScript, Node 22, React, Vite, Gemini Live"
+      ],
+      "planHash": "e893ceb3908ddbe45880b64967a06dc3c06c8b5dbca00ddfca01ac2df41326ef",
+      "createdAt": "2026-12-09T19:45:42.048Z",
+      "environment": "local",
+      "git": true
+    }
+  },
+  "workflow": {
+    "discoverBeforeAsk": true,
+    "verifyBeforeDone": true,
+    "knowledgeUpdateOnClose": true
+  },
+  "quality": {
+    "testingStrategy": "tdd"
+  },
+  "interaction": {
+    "profile": "developer",
+    "mode": "adaptive",
+    "gates": {}
+  }
+}

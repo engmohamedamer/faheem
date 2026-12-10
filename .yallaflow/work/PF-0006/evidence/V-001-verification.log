@@ -1,0 +1,66 @@
+
+> faheem@0.1.0 test
+> node --import tsx --test --test-reporter=spec 'server/**/*.test.ts'
+
+(node:820609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ spoken approval: Egyptian yes words approve, no words do not (6.363123ms)
+✔ the model cannot approve without the user speaking after the proposal (5.315083ms)
+✔ an action runs at most once, even with a repeated approval (4.833891ms)
+✔ a rejected action cannot be approved later (3.60663ms)
+(node:820610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ briefing: conflict, people email with a question, overdue task, no newsletters (149.143503ms)
+✔ briefing without Google says so instead of inventing a day (8.411444ms)
+✔ greets once per local day (3.227942ms)
+✔ meeting alert fires once, within the lead time only (20.835436ms)
+✔ recommend never fabricates: empty data gives no recommendations (5.949372ms)
+(node:820616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar_day returns local times and detects the conflict (131.598762ms)
+✔ find_free_slots respects working hours and busy blocks (20.337566ms)
+✔ propose_event only books after approval, and warns about a clash (18.067897ms)
+✔ move and cancel go through approval too (18.797072ms)
+(node:820617) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MIME: Arabic subject is RFC 2047 encoded and the body round-trips (9.227568ms)
+✔ body extraction prefers text/plain, falls back to stripped HTML, and drops quotes (7.118732ms)
+✔ search and read real-shaped messages (93.038118ms)
+✔ a reply is only sent after approval, in the same thread with reply headers (9.868441ms)
+✔ safe-recipient list blocks anyone else, and drafts never send (9.796978ms)
+✔ conflicts: overlapping meetings are reported once with the overlap window (5.947852ms)
+✔ conflicts: back-to-back, all-day and free (transparent) events do not conflict (0.496297ms)
+✔ free windows: finds the gap after 4 pm when busy 9-16 (2.478641ms)
+✔ free windows: skips gaps shorter than the duration and merges overlaps (0.620878ms)
+✔ ceilQuarter rounds up to 15 minutes (0.716218ms)
+✔ Cairo local time converts both ways (winter, UTC+2) (60.631545ms)
+✔ Cairo summer time is UTC+3 (0.87829ms)
+✔ dayRange spans local midnight to midnight (2.058816ms)
+(node:820634) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ foldAr unifies common Arabic spellings (7.185232ms)
+✔ remember, recall by variant spelling, forget (9.138633ms)
+✔ duplicates are not stored twice and memory reaches the prompt text (1.986783ms)
+✔ OAuth: PKCE start URL, code exchange, token saved with mode 600, refresh (75.327115ms)
+✔ the prompt names services that are not connected so Faheem never invents them (2.972111ms)
+✔ memory reaches the system prompt (60.841263ms)
+(node:820682) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one propose_actions call yields two pending actions; one confirm_action runs both after a spoken yes (111.557936ms)
+✔ a made-up action id is refused (1.062397ms)
+(node:820689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tasks: add, list in due order, complete (7.918457ms)
+✔ Telegram: /start links the chat; a due reminder is sent once (87.165723ms)
+✔ reminders survive a restart (they live in the database) and past times are refused (4.548691ms)
+✔ summarize groups work items by state (3.286716ms)
+✔ reads the real project state without changing it (305.574744ms)
+✔ the tool pushes a progress card and returns a speakable summary (264.471223ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1623.141629

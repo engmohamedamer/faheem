@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem keeps a personal memory of facts and preferences the user asks him to remember, uses it in later conversations, and forgets on request.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:00:13.326Z",
+      "updatedAt": "2026-12-09T20:00:13.326Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "remember stores a fact with a category; recall finds it by Arabic or English words; forget deletes it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:00:13.326Z",
+      "updatedAt": "2026-12-09T20:00:13.326Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "Remembered facts reach the next Live session's instructions, so Faheem uses them without being asked to search.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:00:13.326Z",
+      "updatedAt": "2026-12-09T20:00:13.326Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "The user can see and delete memories in the interface.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:00:13.326Z",
+      "updatedAt": "2026-12-09T20:00:13.326Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:00:13.326Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:00:13.326Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:00:13.326Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:00:13.326Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:00:13.326Z"
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Briefing recommendations are deterministic rules over real data (conflicts, people emails asking something, overdue tasks, due tasks + first free window, next meeting within 2 h), each carrying evidence ids; the voice model only phrases them.",
+      "evidence": [
+        "server/tools/briefing.ts",
+        "server/briefing.test.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T20:34:13.188Z",
+      "factId": "CTX-0007",
+      "promotedAt": "2026-12-09T20:34:13.363Z",
+      "target": "context/business-rules.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Proactivity: the first Live session of each local day opens with the briefing unprompted (settings key briefing.lastDay, FAHEEM_AUTO_BRIEFING=0 disables it), and each calendar event gets one alert 10 minutes before it starts (page + Telegram when linked).",
+      "evidence": [
+        "server/tools/briefing.ts",
+        "server/extensions.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T20:34:13.605Z",
+      "factId": "CTX-0008",
+      "promotedAt": "2026-12-09T20:34:13.796Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T20:34:13.796Z",
+  "reviewedAt": "2026-12-09T20:34:13.796Z"
+}

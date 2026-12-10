@@ -1,0 +1,18 @@
+# Work Ledger — PF-0009
+
+Created: 2026-12-09T23:04:47.962Z
+
+- 2026-12-09T23:04:47.962Z Routing: pending
+- 2026-12-09T23:04:47.988Z Routing: routed as bug + bounded (high)
+- 2026-12-09T23:05:00.430Z Stage: INTAKE → REPRODUCE
+- 2026-12-09T23:05:01.141Z Stage: REPRODUCE → EVIDENCE
+- 2026-12-09T23:05:40.627Z Stage: EVIDENCE → TRACE
+- 2026-12-09T23:05:40.952Z Stage: TRACE → HYPOTHESIS
+- 2026-12-09T23:05:41.329Z Stage: HYPOTHESIS → ROOT_CAUSE
+- 2026-12-09T23:05:50.922Z Stage: ROOT_CAUSE → FIX_PLAN
+- 2026-12-09T23:05:56.357Z Stage: FIX_PLAN → IMPLEMENTATION
+- 2026-12-09T23:09:44.829Z Stage: IMPLEMENTATION → VERIFICATION
+- 2026-12-09T23:10:10.808Z Stage: VERIFICATION → DONE
+- 2026-12-09T23:10:32.624Z Reopened: DONE → IMPLEMENTATION (Verification V-002 (tsc --noEmit) failed on server/session.test.ts (assert.deepEqual on an empty array literal typed never) and the item was finished anyway; fix the test typing and verify again)
+- 2026-12-09T23:10:41.895Z Stage: IMPLEMENTATION → VERIFICATION
+- 2026-12-09T23:11:07.502Z Stage: VERIFICATION → DONE

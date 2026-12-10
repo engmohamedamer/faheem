@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-10T12:12:26.204Z",
+      "completedAt": "2026-12-10T12:12:26.204Z",
+      "summary": "server/config.ts loads only ~/.config/faheem/secrets.env (env wins); FAHEEM_FAKE_GOOGLE, FAHEEM_AUTO_BRIEFING, FAHEEM_DEBUG are read straight from process.env in db.ts/extensions.ts/session.ts; FAHEEM_USER_NAME defaults to a personal name and is woven into persona.ts; oauth.test.ts uses a real-looking gmail address; FAHEEM_YALLAFLOW_PROJECT defaults to a home path; .gitignore pattern .env.* would also ignore .env.example; vite dev proxy forwards /api and /live only, so the Google connect link at :4701 falls back to the SPA (checked with a throwaway vite on :4799).",
+      "evidence": [
+        "server/config.ts",
+        "web/vite.config.ts",
+        ".gitignore"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T12:12:31.622Z",
+      "completedAt": "2026-12-10T12:12:31.622Z",
+      "summary": "Precedence: process env > project .env > ~/.config/faheem/secrets.env. .env.example lists every setting read, empty values. Default user name becomes empty (no name; persona falls back to neutral wording). Test addresses use example.com. Public docs EN+AR, SECURITY.md, MIT LICENSE (2026 Demagh AI). confirm_action repetition bug is out of scope (filmed later). No Gemini/Google/Telegram live runs."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-10T12:12:32.059Z",
+      "completedAt": "2026-12-10T12:12:32.059Z",
+      "summary": "Plan: config.ts loads <root>/.env then secrets.env, exports setting(); db.ts/extensions.ts/session.ts read FAHEEM_* through it; default FAHEEM_YALLAFLOW_PROJECT = project root; persona handles empty name; .gitignore keeps .env.example; vite proxies /auth; tests for precedence and nameless persona; docs + LICENSE + SECURITY; small commits."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-10T12:19:02.149Z",
+      "completedAt": "2026-12-10T12:19:02.149Z",
+      "summary": "config.ts: env > project .env > ~/.config/faheem/secrets.env via setting(); empty file values count as unset; db/extensions/session read FAHEEM_* flags through it. FAHEEM_USER_NAME defaults to empty with neutral persona wording (userRefs). FAHEEM_YALLAFLOW_PROJECT defaults to the project root. .env.example + .gitignore negation. Vite proxies /auth. example.com and neutral names in tests/seed. Docs: README(.ar), docs/setup-*, architecture, customize, troubleshooting, screenshots list, SECURITY.md, LICENSE. Commits 76dbc5d, e806be2, c5d1ef6.",
+      "evidence": [
+        "server/config.ts",
+        ".env.example",
+        "README.md"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T12:19:17.414Z",
+      "completedAt": "2026-12-10T12:19:17.414Z",
+      "summary": "npm test 47/47 (V-001), typecheck clean (V-002), runtime precedence check env > .env > home file with empty .env value falling through and FAHEEM_CONFIG_DIR from .env (V-003, temporary .env removed after). gitleaks: no leaks in history or tree.",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-002",
+        "verification:V-003"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-10T12:19:17.414Z"
+}

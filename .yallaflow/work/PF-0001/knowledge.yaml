@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Faheem runs as a local Node 22 TypeScript server that holds the Gemini Live session (api v1beta), all keys and every tool; the React/Vite browser client only streams 16 kHz mic PCM and plays 24 kHz PCM over the /live WebSocket.",
+      "evidence": [
+        "server/live/session.ts",
+        "server/main.ts",
+        "web/src/audio/engine.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T19:59:56.699Z",
+      "factId": "CTX-0001",
+      "promotedAt": "2026-12-09T20:00:00.443Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Consequential actions (send email, create/move/cancel events) are only proposed; they execute once, after a UI tap or the user's own transcribed yes spoken after the proposal. The model cannot self-approve.",
+      "evidence": [
+        "server/approvals.ts",
+        "server/approvals.test.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T19:59:56.862Z",
+      "factId": "CTX-0002",
+      "promotedAt": "2026-12-09T20:00:00.634Z",
+      "target": "context/business-rules.md"
+    },
+    {
+      "id": "K-003",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Secrets and settings load from ~/.config/faheem/secrets.env (env overrides) and data lives in ~/.local/share/faheem; nothing secret is in the repository or sent to the browser.",
+      "evidence": [
+        "server/config.ts",
+        ".gitignore"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T19:59:57.034Z",
+      "factId": "CTX-0003",
+      "promotedAt": "2026-12-09T20:00:00.822Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T20:00:00.822Z",
+  "reviewedAt": "2026-12-09T20:00:00.822Z"
+}

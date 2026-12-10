@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-10T15:14:18.398Z",
+      "completedAt": "2026-12-10T15:14:18.398Z",
+      "summary": "Docs read: README config table matches server/config.ts (all 17 settings, defaults correct). customize.md is stale: voice now comes from Personality Studio (persona saved server-side, settings key persona; /api/persona; samples via GET /api/voices/<v>/sample, one short Live session per voice, cached as WAV in <data>/voice-samples, test mode voice-samples-test with fake tones); per-browser localStorage voice picker no longer exists. setup-google.md uses approximate menu names; setup-gemini.md lacks the AI Studio 'Get API key' path. docs/screenshots has only a plan README. Stills reviewed: need blur of avatar, personal email in Branding, account chip and project ids in AI Studio, client id, creator's name in Studio name field; project picker and dashboard stills skipped (other project names and ids).",
+      "evidence": [
+        "server/personaSettings.ts",
+        "server/voiceSamples.ts",
+        "web/src/components/PersonaStudio.tsx",
+        "server/config.ts"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T15:14:18.872Z",
+      "completedAt": "2026-12-10T15:14:18.872Z",
+      "summary": "Requested delta (creator approval 2026-12-10 relayed by the orchestrating agent): fix Google Cloud and AI Studio menu names to match the console observed today; document Personality Studio in customize.md, README.md and README.ar.md; add sanitized screenshots under docs/screenshots and reference them from docs; check README quick start and config table against code. No code changes."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-10T15:14:23.912Z",
+      "completedAt": "2026-12-10T15:14:23.912Z",
+      "summary": "Plan: (1) blur/crop stills with Python PIL into docs/screenshots (studio.png, studio-saved.png, settings.png, gemini-*.png, google-*.png), reading each output; (2) rewrite docs/setup-gemini.md and docs/setup-google.md steps with today's console names and image links; (3) Personality Studio section in docs/customize.md and README.md/README.ar.md features; (4) replace docs/screenshots/README.md plan with an index; (5) verify with npm test, typecheck, and a link/image existence check; then a clean-clone README walkthrough in the public candidate, fixing any README mistakes here."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-10T15:19:49.589Z",
+      "completedAt": "2026-12-10T15:19:49.589Z",
+      "summary": "Docs updated: setup-gemini.md (AI Studio key icon 'Get API key' -> API Keys page -> Create API key, Default Gemini Project), setup-google.md (APIs & Services left nav; OAuth consent screen opens Google Auth Platform with Overview/Branding/Audience/Clients/Data Access/Verification Center/Settings; Branding App information + Developer contact information; Audience Publishing status Testing, User type External, Test users + Add users; Clients + Create client, OAuth 2.0 Client IDs table, Desktop), customize.md Personality Studio section (voice with on-demand samples costing one short Live session per voice on first «اسمع», cached in <data>/voice-samples; style calm/playful/formal; name; never-rules with limits 20x200; saved server-side, applies from next conversation), README/README.ar features and config rows, 11 sanitized screenshots, troubleshooting note for warnings seen in a clean clone. README quick start and config table checked against server/config.ts and package.json: no mismatch. Clean clone of the public candidate: npm install, cp .env.example .env, npm test (66 pass), typecheck, build, npm start in test mode without a key and with real config all behaved as documented.",
+      "evidence": [
+        "docs/setup-google.md",
+        "docs/setup-gemini.md",
+        "docs/customize.md",
+        "README.md"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T15:19:59.118Z",
+      "completedAt": "2026-12-10T15:19:59.118Z",
+      "summary": "Fresh after the last edit: doc link and image check (all relative links resolve, every screenshot used), npm test, npm run typecheck pass. Each screenshot was viewed after blurring; clean-clone walkthrough of the candidate passed.",
+      "evidence": [
+        "verification:V-004",
+        "verification:V-005",
+        "verification:V-006"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-10T15:19:59.118Z"
+}

@@ -1,0 +1,30 @@
+
+> faheem@0.1.0 build
+> vite build --config web/vite.config.ts
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.54 kB │ gzip:  0.38 kB
+dist/assets/readex-pro-arabic-400-normal-BzB5iZVu.woff2    9.77 kB
+dist/assets/readex-pro-arabic-300-normal-BWRKQ0Cq.woff2   10.32 kB
+dist/assets/readex-pro-arabic-600-normal-BHxn1TEo.woff2   10.40 kB
+dist/assets/readex-pro-arabic-500-normal-Bmdbfz0h.woff2   10.45 kB
+dist/assets/readex-pro-arabic-400-normal-CRluTl2A.woff    12.36 kB
+dist/assets/readex-pro-arabic-300-normal-BLNop-yJ.woff    12.93 kB
+dist/assets/readex-pro-arabic-500-normal-DZnHuMwu.woff    12.96 kB
+dist/assets/readex-pro-arabic-600-normal-9mhVJBMn.woff    13.02 kB
+dist/assets/readex-pro-latin-400-normal-BZtYQVaG.woff2    14.42 kB
+dist/assets/readex-pro-latin-300-normal-DnMmd_eB.woff2    14.90 kB
+dist/assets/readex-pro-latin-500-normal-fMl4bkAY.woff2    14.97 kB
+dist/assets/readex-pro-latin-600-normal-C3IhmgOg.woff2    15.08 kB
+dist/assets/readex-pro-latin-400-normal-SP_jEUAw.woff     18.41 kB
+dist/assets/readex-pro-latin-300-normal-CaFWNMpl.woff     18.82 kB
+dist/assets/readex-pro-latin-500-normal-CQ-MGytt.woff     18.86 kB
+dist/assets/readex-pro-latin-600-normal-CeYg1m9V.woff     18.90 kB
+dist/assets/index-CP2XL_JT.css                            14.35 kB │ gzip:  3.88 kB
+dist/assets/index-DEvTaOrL.js                            241.77 kB │ gzip: 76.22 kB
+
+✓ built in 616ms

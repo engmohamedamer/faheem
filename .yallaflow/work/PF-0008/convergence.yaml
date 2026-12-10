@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T20:43:02.906Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+        "verificationRunIds": []
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "The page loads today's track from GET /api/day; conflicts show as red hatched overlap; free windows outlined teal; a proposed meeting appears dashed amber (on its own day, the track switches to it) and turns solid teal once executed; verified in Chrome at both sizes (on fake Google; the real account is pending under PF-0002).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/components/DayTrack.tsx",
+              "contentHash": "sha256:a0997aab4c0dc639ea987825cf674a511b1e4fd153997e0ee1b18678eb11cf3e",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/extensions.ts",
+              "contentHash": "sha256:0f562f94dbafd56caa3190ae36190067aac39abc561e4758a7f7f3d6a615b1c5",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/1366/03-approval.png"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/04-receipts.png"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Service pills are teal when connected and show an amber loading bar while a tool of that service runs (SERVICE_OF map); the step row is built from the server-side steps of the current request.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:41ac4f1dd07bdd11969f49f5beb31472a7f7d11f6552afa1a5eb83e6cb3fa6a9",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/live/session.ts",
+              "contentHash": "sha256:d274848abaa14709eb0f211890df566db20ce345672a802792b791b50959a212",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "head"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/1366/03-approval.png"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Bottom caption shows the latest utterance (user in amber); the approval sheet is a cream paper card with every pending draft in full and big approve/reject buttons; executed actions collect as teal receipts with links.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:41ac4f1dd07bdd11969f49f5beb31472a7f7d11f6552afa1a5eb83e6cb3fa6a9",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/style.css",
+              "contentHash": "sha256:c8ac15ccc40e86a2bc9c60d81196b026817d48478d40cb355e6e71ea65356ba1",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/03-approval.png"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/04-receipts.png"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Readex Pro is bundled from @fontsource (8 woff2 files in dist); the built assets contain no external URLs and a page load in Chrome made no request outside 127.0.0.1 while 4 Readex Pro weights loaded; the layout fits 1920x1080 and 1366x768 without scrolling (height 100vh, compact lanes under 860px).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/main.tsx",
+              "contentHash": "sha256:a6ccb929df4927ced08e47dbed7b34a9f9cd2ad286550b021bc252a9d4ea688f",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/style.css",
+              "contentHash": "sha256:c8ac15ccc40e86a2bc9c60d81196b026817d48478d40cb355e6e71ea65356ba1",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/05-development-status.png"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v002/1366/05-development-status.png"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-09 Chrome network check: external=[]"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T20:43:02.906Z"
+}

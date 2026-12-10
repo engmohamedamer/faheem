@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q-001",
+      "category": "business",
+      "question": "لو FAHEEM_USER_NAME متحدد والمستخدم كتب اسم في استوديو الشخصية، مين يكسب؟ (اقتراحي: اسم الاستوديو يكسب، والـ env يفضل قيمة افتراضية، ولو الاتنين فاضيين فهيم ما يستخدمش اسم زي دلوقتي)",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-10T14:09:01.790Z",
+      "updatedAt": "2026-12-10T14:17:50.173Z",
+      "answer": "موافق: اسم الاستوديو يكسب، والـ env يفضل قيمة افتراضية بس.",
+      "resolution": "Answered by the developer in the console; carried into the specification (Confirmed Decisions).",
+      "resolvedAt": "2026-12-10T14:17:50.173Z"
+    },
+    {
+      "id": "Q-002",
+      "category": "architecture",
+      "question": "عينة الصوت تتولد إزاي: جلسة Gemini Live قصيرة لكل صوت، ولا موديل Gemini TTS منفصل؟",
+      "status": "resolved",
+      "material": true,
+      "proposal": "جلسة Live قصيرة واحدة لكل صوت بنفس موديل المحادثة (نفس الصوت بالظبط اللي هيتسمع في المحادثة)، بجملة ثابتة «أهلًا، أنا فهيم. ده صوتي، لو عجبك احفظه.»، تقفل أول ما الجملة تخلص، وتتحفظ WAV على الديسك ومش بتتولد تاني لنفس الصوت. لو فيه طلبين في نفس الوقت لنفس الصوت يشتركوا في توليد واحد.",
+      "createdAt": "2026-12-10T14:09:02.457Z",
+      "updatedAt": "2026-12-10T14:17:50.407Z",
+      "answer": "موافق على جلسة Live قصيرة لكل صوت بنفس موديل المحادثة، بس التوليد يحصل لما المستخدم يدوس «اسمع» بس (مش لكل الأصوات مرة واحدة)، ويتخزن على الديسك وما يتولدش تاني. التستات بـ fake، وإنت ما تشغلش أي جلسة حقيقية.",
+      "resolution": "Answered by the developer in the console; carried into the specification (Confirmed Decisions).",
+      "resolvedAt": "2026-12-10T14:17:50.407Z"
+    },
+    {
+      "id": "Q-003",
+      "category": "business",
+      "question": "معنى الطرق الثلاثة: (اقتراحي) هادي = الطريقة الحالية بالظبط وهي الافتراضية؛ مرح = نفس الكلام مع هزار خفيف من غير تطويل؛ رسمي = مصري مهذب بـ«حضرتك» من غير هزار، مش فصحى.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-10T14:09:02.989Z",
+      "updatedAt": "2026-12-10T14:17:50.692Z",
+      "answer": "موافق على الاقتراح زي ما هو.",
+      "resolution": "Answered by the developer in the console; carried into the specification (Confirmed Decisions).",
+      "resolvedAt": "2026-12-10T14:17:50.692Z"
+    },
+    {
+      "id": "Q-004",
+      "category": "business",
+      "question": "الصوت والممنوعات: (اقتراحي) الصوت يتحفظ في SQLite ويبقى هو المرجع بدل قايمة الصوت في درج الإعدادات والـ localStorage، والدرج يبقى فيه زرار «استوديو الشخصية». الممنوعات سطر لكل قاعدة، لحد 20 قاعدة كل واحدة لحد 200 حرف، وبتتحط في البرومبت كقيود إضافية بس، عمرها ما تلغي بوابة الموافقة أو قواعد الأمان.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-10T14:09:03.783Z",
+      "updatedAt": "2026-12-10T14:17:50.956Z",
+      "answer": "موافق. والـ 8 أصوات اللي في المشروع كفاية.",
+      "resolution": "Answered by the developer in the console; carried into the specification (Confirmed Decisions).",
+      "resolvedAt": "2026-12-10T14:17:50.956Z"
+    }
+  ],
+  "updatedAt": "2026-12-10T14:17:50.956Z"
+}

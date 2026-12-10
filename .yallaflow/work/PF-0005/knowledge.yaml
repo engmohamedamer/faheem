@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Node 22 gives each resolved address 250 ms to connect; on this network api.telegram.org's IPv6 is unreachable and IPv4 needs ~300-400 ms, so the server raises the window to 2 s (net.setDefaultAutoSelectFamilyAttemptTimeout) and reminders retry Telegram 3 times, 30 s apart.",
+      "evidence": [
+        "server/main.ts",
+        "server/tools/tasks.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T23:04:41.798Z",
+      "factId": "CTX-0011",
+      "promotedAt": "2026-12-09T23:04:42.143Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T23:04:42.143Z",
+  "reviewedAt": "2026-12-09T23:04:42.143Z"
+}

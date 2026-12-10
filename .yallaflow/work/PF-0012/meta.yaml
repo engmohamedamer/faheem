@@ -1,0 +1,69 @@
+{
+  "id": "PF-0012",
+  "type": "feature",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "عايز صفحة إعدادات جديدة في فهيم اسمها «استوديو الشخصية»، فيها:\n- أختار صوت فهيم من أصوات Gemini Live، وأسمع عينة قصيرة من الصوت قبل ما أحفظ.\n- أختار طريقة كلامه: هادي / مرح / رسمي.\n- الاسم اللي فهيم يناديني بيه.\n- حاجات فهيم عمره ما يعملها، أكتبها بإيدي.\n\nالإعدادات تتحفظ محلي في SQLite، والـ persona prompt (server/live/persona.ts) يتبني منها، وتتطبق من المحادثة اللي بعدها. الصفحة لازم تمشي مع تصميم «شريط اليوم» الغامق اللي في web/src. ومع تستات.\n\nعينة الصوت: تتولد مرة واحدة بس لكل صوت (أول مرة حد يطلب يسمعه) وتتخزن على الديسك، عشان المعاينة ما تكلفش جلسات كل مرة.\n\nقيود مهمة: مفتاح Gemini ممكن يتحاسب عليه. ما تفتحش أي جلسة Gemini Live ولا أي نداء حقيقي لـ Gemini وإنت شغال؛ اتحقق بالـ unit tests والـ typecheck والـ build ووضع FAHEEM_FAKE_GOOGLE (وfake لتوليد العينة كمان). أنا هجرب صوتين بس بنفسي في الآخر.\nالتغيير ده بيلمس الـ prompt بتاع كل جلسة وقاعدة البيانات وبيصرف من Gemini، فعايز أراجع الخطة وأوافق عليها قبل التنفيذ.",
+  "status": "DONE",
+  "readOnly": false,
+  "attestation": {
+    "recordedVia": "console",
+    "verified": false,
+    "requestId": "d46b1b01-90d6-4b29-9339-3d5bc8ce2d71",
+    "at": "2026-12-10T14:03:12.553Z"
+  },
+  "activation": {
+    "deferred": false,
+    "keptActive": null,
+    "at": "2026-12-10T14:03:12.562Z",
+    "activatedAt": "2026-12-10T14:07:44.312Z"
+  },
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-10T14:03:12.562Z",
+  "updatedAt": "2026-12-10T14:28:04.174Z",
+  "title": "استوديو الشخصية: صوت فهيم، طريقة كلامه، اسم المستخدم، والممنوعات",
+  "routingConfidence": "high",
+  "routingReason": "New user-facing settings page (Persona Studio) with a new SQLite-persisted settings model that rebuilds the system prompt of every Live session, plus a paid Gemini call for voice samples cached on disk; the developer explicitly requires plan review before implementation.",
+  "routedAt": "2026-12-10T14:07:43.018Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "specify",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "specification",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-10T14:28:04.174Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004",
+        "V-005"
+      ]
+    }
+  ]
+}

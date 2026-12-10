@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T23:04:40.670Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+        "verificationRunIds": []
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "On the real setup add_task stored «أجهز سكريبت فيديو فهيم» (high priority) in the real database and the tasks card event was sent; list/complete are covered by unit tests.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/tasks.ts",
+              "contentHash": "sha256:c42a670cd53381d66130caa8d9a00576344fbbd060bdb29f9a13ea7841774a61",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/tasks.test.ts",
+              "contentHash": "sha256:020798ca97bc4131699f6a66902bf04f5e6cea35de8b4fb104f7512eddfe6c8b",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 add_task id=1 in ~/.local/share/faheem/faheem.sqlite"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Reminders are claimed before sending (once only), live in the database across restarts, and now retry a failed Telegram send up to 3 times before recording the failure; the first real reminder exposed the missing retry (ETIMEDOUT recorded as failed), the next one was delivered on time.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/tasks.ts",
+              "contentHash": "sha256:c42a670cd53381d66130caa8d9a00576344fbbd060bdb29f9a13ea7841774a61",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/db.ts",
+              "contentHash": "sha256:4461c00104d835790c12d3e1837f0111a6f32e55995fb32cc5e9525f9284ca0c",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/tasks.test.ts",
+              "contentHash": "sha256:020798ca97bc4131699f6a66902bf04f5e6cea35de8b4fb104f7512eddfe6c8b",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 reminder «أفرد ضهري» status=sent attempts=1 at 01:03"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "The creator's bot @faheem_example_bot was created with BotFather, its token stored only in secrets.env; /start linked the chat; the reminder appeared in the Telegram chat and on the page; the Node connect window fix makes api.telegram.org reachable on this network.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:4c7e68830e134a1c2ab24683d045cb968eedb002e6d081909d939ae19f2f660c",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/tools/tasks.ts",
+              "contentHash": "sha256:c42a670cd53381d66130caa8d9a00576344fbbd060bdb29f9a13ea7841774a61",
+              "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 Telegram Web shows «⏰ أفرد ضهري» 01:03 in the Faheem bot chat"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T23:04:40.670Z"
+}

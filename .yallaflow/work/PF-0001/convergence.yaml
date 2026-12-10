@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T19:59:47.484Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "verificationRunIds": [
+          "V-006"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Recorded Egyptian speech streamed as 16 kHz PCM got a spoken Puck answer in Egyptian, with final transcripts of both sides.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "node scripts/e2e/voice.mjs <workspace>/projects/faheem/voice/experiments/v002/user/u1.pcm16k <workspace>/projects/faheem/voice/experiments/v002/user/u2.pcm16k (passed)",
+              "workId": "PF-0001",
+              "verificationRunId": "V-006"
+            },
+            {
+              "type": "repository",
+              "path": "server/live/session.ts",
+              "contentHash": "sha256:b4f6003068d1c32bd670a3bd846fca71c369b8c5ea6789612d3303762d120a14"
+            },
+            {
+              "type": "repository",
+              "path": "scripts/e2e/voice.mjs",
+              "contentHash": "sha256:cd8b8d213cdebe3c31b1d5ef77e289575b53043ecbdd36d08ccbd3419a0e975b"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Voice comes from FAHEEM_VOICE or the page's voice picker per session; the model from FAHEEM_LIVE_MODEL.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/config.ts",
+              "contentHash": "sha256:eab716e5298200d29a9e374237b073b1f4bd83e4d65002414f042b93ed5b7820"
+            },
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:43a50c15800c5882c48ffea7866d4450659c7f5bb378760c2468a6164a78da26"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:dd8807f0a069fbb981fb22622a84abf2d4c32556bd449c4a2efb13d2114641f2"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Talking over Faheem produced server interrupted, the client flushes the player queue, and the next answer addressed the interrupting question.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "node scripts/e2e/voice.mjs <workspace>/projects/faheem/voice/experiments/v002/user/u1.pcm16k <workspace>/projects/faheem/voice/experiments/v002/user/u2.pcm16k (passed)",
+              "workId": "PF-0001",
+              "verificationRunId": "V-006"
+            },
+            {
+              "type": "repository",
+              "path": "web/public/player-worklet.js",
+              "contentHash": "sha256:b887c42440dbfd70dbc3263c7ee03d2d509e7bb70e8f919aa40e99bf93ad514e"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/useFaheem.ts",
+              "contentHash": "sha256:a4ec30e9722e0e4a7ca4d50de7695742bd2b45d40628cab4db889a8036b57461"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "The key is read server-side from ~/.config/faheem/secrets.env; /api/status only reports keyLoaded; .gitignore excludes env files; a source scan finds no key.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/config.ts",
+              "contentHash": "sha256:eab716e5298200d29a9e374237b073b1f4bd83e4d65002414f042b93ed5b7820"
+            },
+            {
+              "type": "repository",
+              "path": ".gitignore",
+              "contentHash": "sha256:dc3326b83ec2e45bb5a66633fa492999f31a6b52b3396a871bea4ced4d5ba79b"
+            },
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:43a50c15800c5882c48ffea7866d4450659c7f5bb378760c2468a6164a78da26"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T19:59:47.484Z"
+}

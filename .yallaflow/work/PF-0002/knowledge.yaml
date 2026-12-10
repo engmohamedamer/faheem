@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Test mode (FAHEEM_FAKE_GOOGLE=1) stores everything in its own faheem-test.sqlite and npm test clears FAHEEM_SAFE_RECIPIENTS/FAHEEM_FAKE_GOOGLE, so seeded data never reaches the real account and tests never depend on this machine's secrets.env.",
+      "evidence": [
+        "server/db.ts",
+        "package.json"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T22:36:11.181Z",
+      "factId": "CTX-0010",
+      "promotedAt": "2026-12-09T22:36:11.479Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T22:36:11.479Z",
+  "reviewedAt": "2026-12-09T22:36:11.479Z"
+}

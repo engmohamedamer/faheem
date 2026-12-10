@@ -1,0 +1,71 @@
+
+> faheem@0.1.0 test
+> FAHEEM_SAFE_RECIPIENTS= FAHEEM_FAKE_GOOGLE= node --import tsx --test --test-reporter=spec 'server/**/*.test.ts'
+
+(node:983178) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ spoken approval: Egyptian yes words approve, no words do not (4.565737ms)
+✔ the model cannot approve without the user speaking after the proposal (30.816862ms)
+✔ an action runs at most once, even with a repeated approval (15.39724ms)
+✔ a rejected action cannot be approved later (14.370472ms)
+(node:983179) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ briefing: conflict, people email with a question, overdue task, no newsletters (247.784491ms)
+✔ briefing without Google says so instead of inventing a day (10.114264ms)
+✔ greets once per local day (5.986711ms)
+✔ meeting alert fires once, within the lead time only (55.775431ms)
+✔ recommend never fabricates: empty data gives no recommendations (0.695654ms)
+(node:983180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar_day returns local times and detects the conflict (174.583147ms)
+✔ find_free_slots respects working hours and busy blocks (27.829959ms)
+✔ propose_event only books after approval, and warns about a clash (28.91365ms)
+✔ move and cancel go through approval too (27.728171ms)
+(node:983191) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MIME: Arabic subject is RFC 2047 encoded and the body round-trips (8.198711ms)
+✔ body extraction prefers text/plain, falls back to stripped HTML, and drops quotes (4.41875ms)
+✔ search and read real-shaped messages (186.40509ms)
+✔ a reply is only sent after approval, in the same thread with reply headers (25.003653ms)
+✔ safe-recipient list blocks anyone else, and drafts never send (11.925071ms)
+(node:983192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ conflicts: overlapping meetings are reported once with the overlap window (4.127479ms)
+✔ conflicts: back-to-back, all-day and free (transparent) events do not conflict (0.628332ms)
+✔ free windows: finds the gap after 4 pm when busy 9-16 (4.303196ms)
+✔ free windows: skips gaps shorter than the duration and merges overlaps (0.855231ms)
+✔ ceilQuarter rounds up to 15 minutes (0.602348ms)
+✔ Cairo local time converts both ways (winter, UTC+2) (64.590907ms)
+✔ Cairo summer time is UTC+3 (2.07148ms)
+✔ dayRange spans local midnight to midnight (2.563072ms)
+✔ test mode uses its own database file (2.389243ms)
+(node:983204) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ foldAr unifies common Arabic spellings (22.379823ms)
+✔ remember, recall by variant spelling, forget (22.362285ms)
+✔ duplicates are not stored twice and memory reaches the prompt text (10.585056ms)
+✔ OAuth: PKCE start URL, code exchange, token saved with mode 600, refresh (196.876749ms)
+✔ the prompt names services that are not connected so Faheem never invents them (5.837462ms)
+✔ memory reaches the system prompt (70.315583ms)
+(node:983254) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one propose_actions call yields two pending actions; one confirm_action runs both after a spoken yes (360.127655ms)
+✔ a made-up action id is refused (7.368119ms)
+✔ typed text and notices sent while connecting are kept and delivered in order once setup is confirmed (6.683944ms)
+(node:983261) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tasks: add, list in due order, complete (23.252692ms)
+✔ Telegram: /start links the chat; a due reminder is sent once (267.352933ms)
+✔ reminders survive a restart (they live in the database) and past times are refused (9.372062ms)
+✔ a failed Telegram send is retried, then marked failed; the page alert fires once (10.947708ms)
+✔ summarize groups work items by state (13.0751ms)
+✔ reads the real project state without changing it (763.194812ms)
+✔ the tool pushes a progress card and returns a speakable summary (580.907913ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3400.917248

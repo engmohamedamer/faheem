@@ -1,0 +1,14 @@
+
+> faheem@0.1.0 build
+> vite build --config web/vite.config.ts
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.38 kB
+dist/assets/index-B7j5cJJ8.css    4.78 kB │ gzip:  1.59 kB
+dist/assets/index-DmYuPLaf.js   228.66 kB │ gzip: 72.23 kB
+
+✓ built in 217ms

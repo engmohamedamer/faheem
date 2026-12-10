@@ -1,0 +1,14 @@
+GET persona: {"voice":"Puck","style":"calm","userName":"","never":[]}
+PUT persona: {"voice":"Kore","style":"formal","userName":"سارة","never":["متبعتش إيميل لمديري"]}
+PUT invalid: 400
+status voice/user: Kore سارة False
+sample #1: 200 audio/wav 28844
+sample #2: 200 28844
+same bytes: yes
+unknown voice: 404
+traversal: 404
+files: faheem-test.sqlite
+faheem-test.sqlite-shm
+faheem-test.sqlite-wal
+voice-samples-test | samples: Kore.wav
+<scratch>/k1.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 24000 Hz

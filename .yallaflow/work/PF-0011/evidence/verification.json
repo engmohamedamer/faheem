@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-10T13:54:44.087Z",
+      "finishedAt": "2026-12-10T13:54:48.920Z",
+      "verifiedAt": "2026-12-10T13:54:48.920Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "npm run typecheck",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "displayCommand": "npm run typecheck",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-10T13:54:49.548Z",
+      "finishedAt": "2026-12-10T13:54:51.744Z",
+      "verifiedAt": "2026-12-10T13:54:51.744Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "npm run build",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "displayCommand": "npm run build",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-10T13:54:52.204Z",
+      "finishedAt": "2026-12-10T13:54:54.058Z",
+      "verifiedAt": "2026-12-10T13:54:54.058Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "node --import tsx <scratch>/repro/repro.mts",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--import",
+        "tsx",
+        "<scratch>/repro/repro.mts"
+      ],
+      "displayCommand": "node --import tsx <scratch>/repro/repro.mts",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-10T13:54:54.501Z",
+      "finishedAt": "2026-12-10T13:54:55.812Z",
+      "verifiedAt": "2026-12-10T13:54:55.812Z",
+      "log": "V-004-verification.log"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Faheem's system prompt always lists the services that are not connected (Google Calendar, Gmail, Telegram), and the model must say so instead of guessing about schedules or mail.",
+      "evidence": [
+        "server/live/persona.ts",
+        "server/persona.test.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T20:02:36.656Z",
+      "factId": "CTX-0004",
+      "promotedAt": "2026-12-09T20:02:36.824Z",
+      "target": "context/business-rules.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Personal memory is a SQLite table searched with Arabic spelling folding (no embeddings, no cost); the latest 40 facts are injected into every Live session's system prompt.",
+      "evidence": [
+        "server/tools/memory.ts",
+        "server/extensions.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T20:02:37.077Z",
+      "factId": "CTX-0005",
+      "promotedAt": "2026-12-09T20:02:37.240Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T20:02:37.240Z",
+  "reviewedAt": "2026-12-09T20:02:37.240Z"
+}

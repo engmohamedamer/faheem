@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem keeps the user's tasks: add, list, complete.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:27:03.786Z",
+      "updatedAt": "2026-12-09T20:27:03.786Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Faheem sets reminders that reach the user's phone through Telegram at the right time.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:27:03.786Z",
+      "updatedAt": "2026-12-09T20:27:03.786Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "add_task, list_tasks and complete_task persist tasks with optional due dates in SQLite and show a tasks card.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:27:03.786Z",
+      "updatedAt": "2026-12-09T20:27:03.786Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "set_reminder schedules at a local time or after N minutes; a scheduler delivers each due reminder exactly once, survives a server restart, and records failures.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:27:03.786Z",
+      "updatedAt": "2026-12-09T20:27:03.786Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "Delivery goes to Telegram (bot token from secrets, chat linked by the user sending /start) and to the open page; without Telegram it says so honestly.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:27:03.786Z",
+      "updatedAt": "2026-12-09T20:27:03.786Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:27:03.786Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-09T20:27:03.786Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:27:03.786Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:27:03.786Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:27:03.786Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:27:03.786Z"
+}

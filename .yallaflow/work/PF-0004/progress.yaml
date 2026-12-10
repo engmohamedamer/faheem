@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:00:12.980Z",
+      "completedAt": "2026-12-09T20:00:12.980Z",
+      "summary": "Memory lives in the existing SQLite memory table (server/db.ts). Search uses Arabic-normalized LIKE matching (alef/yaa/taa marbuta folding), enough for a personal store of tens to hundreds of facts; no embeddings, so no cost. extensions.ts memoryText() already feeds the system prompt."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:00:13.499Z",
+      "completedAt": "2026-12-09T20:00:13.499Z",
+      "summary": "Requirements from the creator's brief (2026-12-09) recorded as REQ/AC."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:02:32.715Z",
+      "completedAt": "2026-12-09T20:02:32.715Z",
+      "summary": "Memory store + remember/recall/forget tools, /api/memory, الذاكرة drawer; persona lists unconnected services (ruling recorded)."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:02:35.957Z",
+      "completedAt": "2026-12-09T20:02:35.957Z",
+      "summary": "17 unit tests pass; typecheck and build pass; live two-session check: preference saved in session 1 and used unprompted in session 2; calendar question without Calendar connected now answered honestly."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:02:36.479Z",
+      "completedAt": "2026-12-09T20:02:36.479Z",
+      "summary": "All criteria satisfied."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "server/live/persona.ts (a PF-0001 file) was changed under PF-0004: the memory e2e showed Faheem claiming an empty calendar with no calendar connected; the prompt now always lists services that are not connected.",
+      "reason": "Fabrication found while verifying this item; the fix is one prompt line plus a test, too small to route separately.",
+      "costIfWrong": "Low: prompt wording only, covered by server/persona.test.ts.",
+      "createdAt": "2026-12-09T20:02:03.812Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-09T20:02:36.479Z"
+}

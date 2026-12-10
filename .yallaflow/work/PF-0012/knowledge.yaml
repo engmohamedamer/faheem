@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "«استوديو الشخصية» settings (voice, style هادي/مرح/رسمي, user name, up to 20 never-rules of 200 chars) are stored as JSON in the SQLite settings table under key 'persona' and read at every Live session start, so changes apply from the next conversation; the server, not the browser, picks the session voice. هادي is the default and leaves the system prompt unchanged; never-rules are added after the approval rules as extra restrictions that cannot loosen them.",
+      "evidence": [
+        "server/personaSettings.ts",
+        "server/live/persona.ts",
+        "server/main.ts",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-10T14:27:57.329Z",
+      "factId": "CTX-0015",
+      "promotedAt": "2026-12-10T14:27:59.340Z",
+      "target": "context/business-rules.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Voice samples for the Studio are generated only on request (GET /api/voices/<voice>/sample) by one short Gemini Live session with the conversation model and that voice, then cached as 24 kHz WAV under <dataDir>/voice-samples (outside Git) and never regenerated; FAHEEM_FAKE_GOOGLE=1 uses a fake tone generator and a separate voice-samples-test folder, so tests never call Gemini.",
+      "evidence": [
+        "server/voiceSamples.ts",
+        "server/extensions.ts#personaRoute",
+        "verification:V-004"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-10T14:27:57.615Z",
+      "factId": "CTX-0016",
+      "promotedAt": "2026-12-10T14:27:59.810Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-003",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "The name Faheem uses is the one saved in «استوديو الشخصية», else FAHEEM_USER_NAME (empty by default), else none: the persona then uses no name and tells the model not to invent one (server/personaSettings.ts effectiveUserName, server/live/persona.ts userRefs); FAHEEM_YALLAFLOW_PROJECT defaults to the project root.",
+      "evidence": [
+        "server/personaSettings.ts",
+        "server/live/persona.ts",
+        "server/config.ts"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0013"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-10T14:27:57.923Z",
+      "factId": "CTX-0017",
+      "promotedAt": "2026-12-10T14:28:00.282Z",
+      "target": "context/conventions.md"
+    },
+    {
+      "id": "K-004",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Faheem runs as a local Node 22 TypeScript server that holds the Gemini Live session (api v1beta), all keys and every tool; the React/Vite browser client only streams 16 kHz mic PCM and plays 24 kHz PCM over the /live WebSocket.",
+      "evidence": [
+        "server/live/session.ts",
+        "server/main.ts"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0001"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-10T14:27:58.263Z",
+      "factId": "CTX-0001",
+      "promotedAt": "2026-12-10T14:28:00.710Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-005",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Faheem's system prompt always lists the services that are not connected (Google Calendar, Gmail, Telegram), and the model must say so instead of guessing about schedules or mail.",
+      "evidence": [
+        "server/live/persona.ts",
+        "server/persona.test.ts"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0004"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-10T14:27:58.562Z",
+      "factId": "CTX-0004",
+      "promotedAt": "2026-12-10T14:28:01.135Z",
+      "target": "context/business-rules.md"
+    },
+    {
+      "id": "K-006",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Faheem's UI follows concept B «شريط اليوم»: palette #0a0d14 / amber #ffb547 (Faheem) / red #ff5a4e (trouble) / teal #3fd0b4 (done), Readex Pro self-hosted via @fontsource, the day track as the centre, a cream paper approval sheet, teal receipts; the page fits the viewport (100vh) down to 1366x768.",
+      "evidence": [
+        "web/src/style.css",
+        "web/src/App.tsx",
+        "verification:V-005"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0009"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-10T14:27:58.874Z",
+      "factId": "CTX-0009",
+      "promotedAt": "2026-12-10T14:28:01.526Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-10T14:28:01.526Z",
+  "reviewedAt": "2026-12-10T14:28:01.526Z"
+}

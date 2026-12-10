@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem has a premium voice-first interface in the «شريط اليوم» direction (concept B): the day as a living track, the drawn voice, large cards, a clear approval sheet and receipts.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:34:40.671Z",
+      "updatedAt": "2026-12-09T20:34:40.671Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "The page opens on today's track loaded from the real calendar (when connected), with conflicts, free windows, proposed events (dashed) and booked ones (solid) updating live.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:34:40.671Z",
+      "updatedAt": "2026-12-09T20:34:40.671Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "Service pills show connected services and animate while a tool of that service runs; the step row shows the steps of the current request.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:34:40.671Z",
+      "updatedAt": "2026-12-09T20:34:40.671Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "A large caption shows what Faheem and the user are saying; the approval sheet is a distinct paper card with the full draft and big approve/reject buttons; receipts collect what was executed.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:34:40.671Z",
+      "updatedAt": "2026-12-09T20:34:40.671Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-001",
+      "statement": "The font is self-hosted (no third-party request), and the layout holds at 1920x1080 and 1366x768 without overlapping elements.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:34:40.671Z",
+      "updatedAt": "2026-12-09T20:34:40.671Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:34:40.671Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:34:40.671Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:34:40.671Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:34:40.671Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-09T20:34:40.671Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:34:40.671Z"
+}

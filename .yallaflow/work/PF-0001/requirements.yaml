@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The user talks with Faheem in real time in natural Egyptian Arabic through the browser microphone, using Gemini Live native audio with a configurable voice (default Puck).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The user can interrupt Faheem while he speaks; playback stops and Faheem answers the new request.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "The Gemini API key and all secrets stay on the server side, outside Git.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "A spoken Egyptian question streamed from the browser gets a spoken Egyptian answer with live transcripts of both sides.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "The voice and the Live model are configurable without code changes.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "When the user speaks during Faheem's answer, queued audio is flushed and the next answer addresses the interruption.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "The browser never receives the API key; secrets load from ~/.config/faheem/secrets.env and .gitignore excludes env files.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T19:50:44.075Z",
+      "updatedAt": "2026-12-09T19:50:44.075Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-09T19:50:44.075Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T19:50:44.075Z"
+}

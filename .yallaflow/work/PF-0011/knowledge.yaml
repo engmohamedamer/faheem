@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "When confirm_action is refused because the user has not answered the proposal yet (approveByVoice code awaiting_user, tool result await_user), the Live bridge mutes Faheem's audio and transcripts until the user speaks, types, or taps the approval sheet, so the proposal is never repeated; the prompt forbids calling confirm_action in the same turn as the question or on a yes given before the proposal.",
+      "evidence": [
+        "server/live/session.ts",
+        "server/tools/core.ts",
+        "server/approvals.ts",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-10T13:55:08.071Z",
+      "factId": "CTX-0014",
+      "promotedAt": "2026-12-10T13:55:21.042Z",
+      "target": "context/business-rules.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Consequential actions (send email, create/move/cancel events) are only proposed; they execute once, after a UI tap or the user's own transcribed yes spoken after the proposal. The model cannot self-approve.",
+      "evidence": [
+        "server/approvals.ts",
+        "server/approvals.test.ts",
+        "verification:V-001"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0002"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-10T13:55:14.487Z",
+      "factId": "CTX-0002",
+      "promotedAt": "2026-12-10T13:55:21.948Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-10T13:55:21.948Z",
+  "reviewedAt": "2026-12-10T13:55:21.948Z"
+}

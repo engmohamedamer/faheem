@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:27:03.405Z",
+      "completedAt": "2026-12-09T20:27:03.405Z",
+      "summary": "Tasks and reminders in the existing SQLite (reminders table exists; tasks table to add). Scheduler: 15 s interval, claims due rows atomically (status scheduled->sending) so a reminder is sent once. Telegram Bot API sendMessage over fetch; chat id via getUpdates after the user sends /start, stored in settings. Bot token from TELEGRAM_BOT_TOKEN in secrets.env (not provided yet)."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:27:04.006Z",
+      "completedAt": "2026-12-09T20:27:04.006Z",
+      "summary": "Requirements from the creator's brief (2026-12-09) recorded as REQ/AC."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:29:33.392Z",
+      "completedAt": "2026-12-09T23:04:29.405Z",
+      "summary": "Tasks, reminders and Telegram; Telegram connect window raised to 2 s and reminder sends retried (3 attempts, 30 s apart, page alert once) after the first real reminder failed with ETIMEDOUT."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T23:04:40.191Z",
+      "completedAt": "2026-12-09T23:04:40.191Z",
+      "summary": "42 unit tests, typecheck, build; real bot @faheem_example_bot linked with /start; real reminder delivered to Telegram at 01:03."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-09T23:04:41.443Z",
+      "completedAt": "2026-12-09T23:04:41.443Z",
+      "summary": "All criteria satisfied."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Telegram calls get a 2 s per-address connect window (net.setDefaultAutoSelectFamilyAttemptTimeout) and a reminder whose Telegram send fails is retried up to 3 times, 30 s apart, before it is marked failed; the page alert fires once",
+      "reason": "First real reminder on the creator's bot failed with ETIMEDOUT: api.telegram.org's IPv6 is unreachable here and IPv4 connects in ~300-400 ms, beyond Node 22's 250 ms happy-eyeballs window; curl succeeds",
+      "costIfWrong": "Reminders silently never reach the phone",
+      "createdAt": "2026-12-09T23:01:36.476Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-09T23:04:41.443Z"
+}

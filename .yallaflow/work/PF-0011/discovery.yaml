@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "limitations": [
+    {
+      "id": "DL-001",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "The fix was not exercised against a real Gemini Live session; whether the model now stops calling confirm_action early depends on the model following the tightened prompt.",
+      "reason": "The developer asked to avoid any paid Gemini Live session; verified with unit tests, typecheck, build and an offline fake-session reproduction under FAHEEM_FAKE_GOOGLE.",
+      "recordedAt": "2026-12-10T13:55:14.233Z"
+    }
+  ],
+  "updatedAt": "2026-12-10T13:55:14.233Z"
+}

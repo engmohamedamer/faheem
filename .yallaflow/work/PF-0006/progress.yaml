@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:29:48.342Z",
+      "completedAt": "2026-12-09T20:29:48.342Z",
+      "summary": "Briefing composes existing pieces: listDay + findConflicts + freeWindows (calendar), Gmail search 'is:unread newer_than:1d in:inbox' minus no-reply/newsletter senders, open tasks with due <= today, upcoming reminders. Recommendations are deterministic rules with evidence, so they never invent; the model phrases them. Auto-greet: settings key briefing.lastDay per local date. Meeting alerts: piggyback the reminders tick (claim per event id + start in settings). Multi-step steps and receipts already exist (server-generated plan + action receipts); AC-004 verifies them end to end."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:29:48.930Z",
+      "completedAt": "2026-12-09T20:29:48.930Z",
+      "summary": "Requirements from the creator's brief (2026-12-09) recorded as REQ/AC."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:34:07.652Z",
+      "completedAt": "2026-12-09T20:34:07.652Z",
+      "summary": "briefing tool + deterministic recommendations, briefing card, once-a-day proactive greeting, 10-minute meeting alerts; multi-step steps and receipts verified end to end."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:34:12.413Z",
+      "completedAt": "2026-12-09T20:34:12.413Z",
+      "summary": "40 unit tests; typecheck; build; live greeting once per day; runtime meeting alert; browser run with briefing, approval and receipts (screenshots in projects/faheem/raw/app-v001)."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:34:13.006Z",
+      "completedAt": "2026-12-09T20:34:13.006Z",
+      "summary": "All criteria satisfied."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-09T20:34:13.006Z"
+}

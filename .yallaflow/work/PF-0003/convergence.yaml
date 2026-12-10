@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T22:36:22.445Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+        "verificationRunIds": []
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "On the real inbox, email_search found the latest message (sender, subject) and email_read returned its plain text «الربط مع Gmail اشتغل».",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/gmail.ts",
+              "contentHash": "sha256:9afd8290f7f0e3b5c5f8732c84002eb7a5a793776ed23f2c20172dd30e7d076e",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 real run on faheem.user@example.com: email_search + email_read of «أول إيميل حقيقي من فهيم»"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Two real sends, both only after the user's yes: a new email and a reply; the Gmail API shows the reply in the same thread (1 thread, 2 messages) with In-Reply-To set.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/gmail.ts",
+              "contentHash": "sha256:9afd8290f7f0e3b5c5f8732c84002eb7a5a793776ed23f2c20172dd30e7d076e",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 Gmail API read-back: 2 messages, 1 thread, reply has In-Reply-To"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "save_draft created a real Gmail draft «مسودة تجربة» and nothing with that subject was sent; FAHEEM_SAFE_RECIPIENTS=faheem.user@example.com is set on this machine and the allow-list test passes.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/gmail.test.ts",
+              "contentHash": "sha256:b8cebe0385c1e3dcf1190e67f5261a6778b5aed5815dc19fbe66d82f04fbd3d4",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 Gmail drafts list contains «مسودة تجربة», sent count 0"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T22:36:22.445Z"
+}

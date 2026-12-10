@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The user connects a dedicated Google account to Faheem once, through Google's consent screen; tokens stay on the local machine.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Faheem reads the user's real calendar, detects conflicts and finds free slots.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Faheem books, moves or cancels events only after the user approves.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "An OAuth loopback flow with PKCE stores refresh tokens in ~/.config/faheem (mode 600), refreshes access tokens automatically, and the page shows connect/disconnect.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "calendar_day lists a day's events in the user's time zone and reports overlapping events as conflicts; find_free_slots returns free windows of a requested length inside working hours.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "Creating, moving and cancelling events go through the approval gate and run against the Calendar API only after approval.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-002",
+      "statement": "The day and its conflicts appear on screen as a day timeline card.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:04:26.964Z",
+      "updatedAt": "2026-12-09T20:04:26.964Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-09T20:04:26.964Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:04:26.964Z"
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T22:36:10.169Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+        "verificationRunIds": []
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "The creator connected faheem.user@example.com through Google's consent screen on 2026-12-10 via the loopback PKCE flow; the token file is ~/.config/faheem/google-token.json mode 600 with a refresh token and the six scopes; later runs refreshed access tokens without a new consent; the settings drawer shows connect/disconnect.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/google/oauth.ts",
+              "contentHash": "sha256:87e3d6c43a6396efc45b9b9b8b30340705bab231211b2490879e5dd2c41c1525",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "repository",
+              "path": "server/extensions.ts",
+              "contentHash": "sha256:0f562f94dbafd56caa3190ae36190067aac39abc561e4758a7f7f3d6a615b1c5",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 /api/status google connected=true email=faheem.user@example.com, token file -rw------- with refresh_token"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "On the real calendar, calendar_day for 2026-12-11 listed Deep work 10:00 and the test call 11:00 in Cairo time and reported their 11:00-11:30 overlap as a conflict; find_free_slots returned 12:00-21:00 for a one-hour slot.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/calendar.ts",
+              "contentHash": "sha256:82906b4c89dbead13386c469a62268d3390f1afa8ac4d52523c910eed739d68b",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "repository",
+              "path": "server/calendarLogic.ts",
+              "contentHash": "sha256:06f37d31c977ea63e108b5f014e937d53bb106bd0a73549b54b048f5c00082d2",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 real run on faheem.user@example.com: conflict Deep work x مكالمة تجربة 11:00-11:30, slots [12:00-21:00]"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Create, move and cancel each went through propose_actions, waited for the user's own yes, and only then ran against the Calendar API; read back directly from the API afterwards: Deep work present 10-12 without attendees, the test call gone after cancel.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/propose.ts",
+              "contentHash": "sha256:8cc80ed6130eb37eec736d5347e18ef8ef6abb4985ec3504e3375be99c38004c",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "repository",
+              "path": "server/approvals.ts",
+              "contentHash": "sha256:4347f403b1e6889ab3820551bf04f6d93c377b72e430605d89400c5a181606ec",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 Calendar API read-back: only Deep work 08:00Z-10:00Z attendees=0 on 2026-12-11"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "The day track shows the real day loaded from /api/day (connected=true) with conflicts as hatched overlap; checked on the real account in the setup Chrome and earlier at both screen sizes.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/components/DayTrack.tsx",
+              "contentHash": "sha256:a0997aab4c0dc639ea987825cf674a511b1e4fd153997e0ee1b18678eb11cf3e",
+              "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-10 GET /api/day connected=true for faheem.user@example.com"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T22:36:10.169Z"
+}

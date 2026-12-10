@@ -1,0 +1,50 @@
+{
+  "id": "PF-0013",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Public-release docs: real Google Cloud/AI Studio menu names, Personality Studio docs, screenshots (sanitized), README/config check",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-10T15:13:28.394Z",
+  "updatedAt": "2026-12-10T15:20:13.421Z",
+  "title": "Public-release docs: real Google Cloud/AI Studio menu names, Personality Studio docs, screenshots (sanitized), README/config check",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-10T15:13:28.415Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-10T15:20:13.421Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004",
+        "V-005",
+        "V-006"
+      ]
+    }
+  ]
+}

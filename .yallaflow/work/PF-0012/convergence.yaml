@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-10T14:27:19.960Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+        "verificationRunIds": [
+          "V-005",
+          "V-001",
+          "V-004",
+          "V-002",
+          "V-003"
+        ]
+      },
+      "summary": "Assessed after V-001..V-005 passed. No real Gemini call was made (developer constraint); the Live sample generator is checked by code and typecheck only.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "The Studio lists the VOICES from /api/status, each with «اسمع» that plays /api/voices/<v>/sample; the choice is only stored by «احفظ» (PUT /api/persona).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/components/PersonaStudio.tsx",
+              "contentHash": "sha256:6e0e7d585ae1c8785c8fc925a2291861e54d6f776fecda9c5914c53c49268961",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "bash <scratch>/smoke-ui.sh (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "A sample is produced only from the sample route (pressing «اسمع»), cached as WAV and never regenerated, with concurrent requests sharing one generation. The real generator opens one Live session with config.liveModel and the chosen voice, says SAMPLE_TEXT, and closes on turnComplete or after 20 s. It was not executed against Gemini by the developer's instruction (recorded limitation).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/voiceSamples.ts",
+              "symbol": "liveSampleGenerator",
+              "contentHash": "sha256:a2882046d7616f42969a6d5b5955914426fba87aab47fb0b692b4b4a9981469f",
+              "fingerprint": "sha256:4fff9369206f4a0a246188ccd5864a56138deca06b2a3968ce96a4ed6ceabc51",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/voiceSamples.ts",
+              "symbol": "VoiceSamples",
+              "contentHash": "sha256:a2882046d7616f42969a6d5b5955914426fba87aab47fb0b692b4b4a9981469f",
+              "fingerprint": "sha256:5624062ea075515776dec139f847be71f98ffb01bbcccb68158fcd010b01f545",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/voiceSamples.test.ts",
+              "contentHash": "sha256:5c03d26782be27de360cf68e3a6953a7e57780aecfe0090e6653e05087a65a80",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "bash <scratch>/smoke.sh (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Unknown names (and path tricks) throw UnknownVoiceError before generating -> 404; a generation failure (e.g. missing GEMINI_API_KEY) returns 503 with a clear Arabic error shown on the page.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/extensions.ts",
+              "symbol": "personaRoute",
+              "contentHash": "sha256:d9f72cae10fbdb851928ad7071fcaabb6496d77cd0ec8ea02cfa6a68f8f42282",
+              "fingerprint": "sha256:ab02af3da5b7497768d29a93f40ea8f5a6a0a1052bacf2ef772f550f17026dae",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/personaRoute.test.ts",
+              "contentHash": "sha256:e8a5585d09b9b0fd887fc64460ab027f5fe3eff0a24d18b6259a836217f839aa",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "bash <scratch>/smoke.sh (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "main.ts starts every session with ext.persona().voice and ignores the browser; the client sends no voice and the localStorage key is gone.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:e05050dfd7bfce2d154d92cbb421919de04a6ff646404c1af85ff6683cdf1b9a",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/useFaheem.ts",
+              "contentHash": "sha256:7a278cb5b16509536612eca7d0745a90728884e2ac017f676f6d571080f96016",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:854a6f770e4dab76c2a78b23682498a0f5eafb8faaf654adff60ebf5ee60d48d",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "bash <scratch>/smoke.sh (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "STYLE_LINE: calm adds nothing (the prompt is identical to the pre-change prompt, tested), playful and formal add their lines.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/live/persona.ts",
+              "symbol": "STYLE_LINE",
+              "contentHash": "sha256:c27adefee7502f0f1a7c5464197917b51ced7b20e319c7e316cd283e4905172e",
+              "fingerprint": "sha256:58a42587824a63aa432ed6ed537b4d1bce9b72de0fdfcc466440089e96e40d33",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/persona.test.ts",
+              "contentHash": "sha256:d4dcbf67eb0d2cd66eab6c671f7ef267fa27fd591a4f72ae910ef4e000eadd26",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "effectiveUserName: Studio name, else config.userName, else none (userRefs keeps the no-name instruction).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/personaSettings.ts",
+              "symbol": "effectiveUserName",
+              "contentHash": "sha256:cb9ac21d52855d960c65cf0346a8953c7a7d8b54b1fec58eca2fff6c7da0ecff",
+              "fingerprint": "sha256:9cdde0f7fc69a7e9058d47f3262939f3bfd80326a962ab370d25e6cafd55a969",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/personaSettings.test.ts",
+              "contentHash": "sha256:3380e66cda094a51358b36c2cb4a407e71c367ee219cc090fbaa87353802e670",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/persona.test.ts",
+              "contentHash": "sha256:d4dcbf67eb0d2cd66eab6c671f7ef267fa27fd591a4f72ae910ef4e000eadd26",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "validatePersona trims, drops blank lines, refuses more than 20 rules or a rule over 200 chars with Arabic messages; the page counts and disables save over the limits.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/personaSettings.ts",
+              "symbol": "validatePersona",
+              "contentHash": "sha256:cb9ac21d52855d960c65cf0346a8953c7a7d8b54b1fec58eca2fff6c7da0ecff",
+              "fingerprint": "sha256:f3e27f8921a1d5f9b5ef2a6ce9868210b1e90d119fe261cd96f3701c8a477f38",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/personaSettings.test.ts",
+              "contentHash": "sha256:3380e66cda094a51358b36c2cb4a407e71c367ee219cc090fbaa87353802e670",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/components/PersonaStudio.tsx",
+              "contentHash": "sha256:6e0e7d585ae1c8785c8fc925a2291861e54d6f776fecda9c5914c53c49268961",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "neverSection places the rules after the work/approval rules and states they never loosen any rule above, especially approval.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/live/persona.ts",
+              "symbol": "neverSection",
+              "contentHash": "sha256:c27adefee7502f0f1a7c5464197917b51ced7b20e319c7e316cd283e4905172e",
+              "fingerprint": "sha256:f7f106019fc1edd1b3e2dcf2f6ab1ca1f72b4b507fe2ce77c50cbb90cf7fdd5d",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/persona.test.ts",
+              "contentHash": "sha256:d4dcbf67eb0d2cd66eab6c671f7ef267fa27fd591a4f72ae910ef4e000eadd26",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "Stored as JSON in the settings table; survives reopening the database file; invalid input returns 400 and changes nothing.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/personaSettings.ts",
+              "symbol": "savePersona",
+              "contentHash": "sha256:cb9ac21d52855d960c65cf0346a8953c7a7d8b54b1fec58eca2fff6c7da0ecff",
+              "fingerprint": "sha256:866e1ca8ac1e80788d070d6c1cb3b379be93fb9117ba143a6b046d5e0c656c63",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/personaSettings.test.ts",
+              "contentHash": "sha256:3380e66cda094a51358b36c2cb4a407e71c367ee219cc090fbaa87353802e670",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/personaRoute.test.ts",
+              "contentHash": "sha256:e8a5585d09b9b0fd887fc64460ab027f5fe3eff0a24d18b6259a836217f839aa",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "bash <scratch>/smoke.sh (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "The prompt and voice are read at each LiveBridge start; saving during a conversation shows «اتحفظ. هيتطبق من المحادثة الجاية.».",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:e05050dfd7bfce2d154d92cbb421919de04a6ff646404c1af85ff6683cdf1b9a",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/components/PersonaStudio.tsx",
+              "symbol": "save",
+              "contentHash": "sha256:6e0e7d585ae1c8785c8fc925a2291861e54d6f776fecda9c5914c53c49268961",
+              "fingerprint": "sha256:5f78a9223a5ddfe4ab7104adf952b3b94acc9a10e3fb64c0847db2b79ee064a8",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "The page uses the concept-B variables and Readex Pro, RTL, and fits 1366x768 without scrolling (scrollHeight 768) in headless Chrome.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/style.css",
+              "contentHash": "sha256:6107f4e6c0396ef9ac59902fbf1a7ea5dfc94bb51a101391d22a880f2d39c5fb",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "bash <scratch>/smoke-ui.sh (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-012",
+          "status": "satisfied",
+          "reason": "New tests cover settings, prompt, sample cache and routes, all with injected fake generators; 66/66 pass, typecheck and build pass; no Gemini call was made.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/personaSettings.test.ts",
+              "contentHash": "sha256:3380e66cda094a51358b36c2cb4a407e71c367ee219cc090fbaa87353802e670",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/voiceSamples.test.ts",
+              "contentHash": "sha256:5c03d26782be27de360cf68e3a6953a7e57780aecfe0090e6653e05087a65a80",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/personaRoute.test.ts",
+              "contentHash": "sha256:e8a5585d09b9b0fd887fc64460ab027f5fe3eff0a24d18b6259a836217f839aa",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "npm run typecheck (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "runtime",
+              "description": "npm run build (passed)",
+              "workId": "PF-0012",
+              "verificationRunId": "V-003"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "Saving writes an audit row 'persona.saved' (voice, style, rule count; not the rule text).",
+          "reason": "Matches the existing audit trail convention for consequential changes; it contains no personal text.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/personaSettings.ts",
+              "symbol": "savePersona",
+              "contentHash": "sha256:cb9ac21d52855d960c65cf0346a8953c7a7d8b54b1fec58eca2fff6c7da0ecff",
+              "fingerprint": "sha256:866e1ca8ac1e80788d070d6c1cb3b379be93fb9117ba143a6b046d5e0c656c63",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-002",
+          "disposition": "accepted",
+          "summary": "/api/status reports the effective user name (Studio over env) instead of only FAHEEM_USER_NAME.",
+          "reason": "Keeps the status consistent with AC-006.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:e05050dfd7bfce2d154d92cbb421919de04a6ff646404c1af85ff6683cdf1b9a",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "id": "UR-003",
+          "disposition": "accepted",
+          "summary": "The settings drawer shows the current voice name next to the Studio button.",
+          "reason": "Small orientation aid that replaces the removed voice select.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:854a6f770e4dab76c2a78b23682498a0f5eafb8faaf654adff60ebf5ee60d48d",
+              "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-10T14:27:19.960Z"
+}

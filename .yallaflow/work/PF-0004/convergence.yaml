@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T20:02:36.118Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "remember/recall/forget tools work with Arabic spelling folding; unit tests cover store, variant-spelling recall and forget; a live session stored the coffee and meetings preference through the remember tool.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/memory.ts",
+              "contentHash": "sha256:eb0f39517c1a5dce447f9d981573e8ce244d4d68f6663d7b303a4900a9d7b85a",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/memory.test.ts",
+              "contentHash": "sha256:9f695b0819ddf94c848a993b6a7374dd994ab97cd38e82f39cc6f4b520a116cc",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0004",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "A second, separate live session answered with the stored preference (after 10 am, coffee black) without calling any tool, because memoryText feeds the system prompt.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/extensions.ts",
+              "contentHash": "sha256:0611777c7d669f5ce423582ada9a16804e0364e81ac6ff43f819b9b5861c23c2",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/live/persona.ts",
+              "contentHash": "sha256:f69a280cd6a4b4ea6e3ac3de29258a4bdc9021b2c7fb1b72e10429961d49e52e",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/persona.test.ts",
+              "contentHash": "sha256:2efdce7585bfc6b438ed347c2a9db7d94ab178a3aaca028ad7853842201e8c20",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-09 two-session e2e via scripts/e2e/text.mjs"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "The الذاكرة drawer lists memories, adds typed ones and deletes with انسى; it refreshes on memory.list events.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/components/MemoryPanel.tsx",
+              "contentHash": "sha256:a5dfed24e566528831d279a285be21bddfa04eb18ccd147e0103b3a1901f1d43",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:b68c69e836979bfb5d52dd97df7ab5b811eb751ee308a01b815e06a380f2aff7",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/extensions.ts",
+              "contentHash": "sha256:0611777c7d669f5ce423582ada9a16804e0364e81ac6ff43f819b9b5861c23c2",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T20:02:36.118Z"
+}

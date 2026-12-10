@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T20:04:05.872Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "development_status groups real snapshot items into done/in-progress/waiting/not-started with completion, verification and git commits; a live question «وصلنا لفين في تطويرك؟» called it and Faheem answered 31%, working on the YallaFlow link, voice and memory done, which matched the board.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/yallaflow.ts",
+              "contentHash": "sha256:b9367f8cd4ea9c905ebce20f51db6917ea220282c3af29e5837ac38e0c368b53",
+              "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/yallaflow.test.ts",
+              "contentHash": "sha256:1f9e8e5120213b3fff9fb31fd5388a0310b37d914c5c337ac0ba71b2a8109b4b",
+              "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0007",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-09 live text e2e"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Only execFile('yallaflow', ['snapshot','--json']) and execFile('git', ['log',...]) run, with a 15 s timeout and no shell; a test asserts config.yaml is unchanged after reading.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/yallaflow.ts",
+              "contentHash": "sha256:b9367f8cd4ea9c905ebce20f51db6917ea220282c3af29e5837ac38e0c368b53",
+              "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/yallaflow.test.ts",
+              "contentHash": "sha256:1f9e8e5120213b3fff9fb31fd5388a0310b37d914c5c337ac0ba71b2a8109b4b",
+              "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "The tool emits a progress UI event, rendered as ProgressCard with percent bar, grouped items and recent commits; the live run emitted the progress event.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "web/src/components/ProgressCard.tsx",
+              "contentHash": "sha256:f7fb82df59064b1e089b9de401fc2a5cb161c401637c619d25dc0a9b11bb4e65",
+              "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:072792e7ff2905421f32fb1db42856b57d202166b8206aaa05f7045a77ccd464",
+              "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-09 live e2e ui events ['progress']"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T20:04:05.872Z"
+}

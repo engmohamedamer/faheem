@@ -1,0 +1,69 @@
+{
+ "transcripts": [
+  {
+   "at": 7218,
+   "who": "user",
+   "text": "صباح الخير يا فهيم، الدنيا عندي فيها أنها أدهم."
+  },
+  {
+   "at": 9387,
+   "who": "faheem",
+   "text": "صباح النور يا سامي، ثواني وأكون معاك ملخص"
+  },
+  {
+   "at": 13127,
+   "who": "user",
+   "text": "استنى استنى، العميل قال إيه بالضبط؟"
+  },
+  {
+   "at": 16607,
+   "who": "faheem",
+   "text": "تمام، براجع الإيميلات أشوف طلب العميل بالتحديد."
+  }
+ ],
+ "events": [
+  {
+   "at": 1796846363558,
+   "state": "connecting"
+  },
+  {
+   "at": 1796846364084,
+   "state": "listening"
+  },
+  {
+   "at": 7218,
+   "state": "thinking"
+  },
+  {
+   "at": 7219,
+   "state": "listening"
+  },
+  {
+   "at": 8462,
+   "state": "speaking"
+  },
+  {
+   "at": 9388,
+   "interrupted": true
+  },
+  {
+   "at": 9388,
+   "state": "listening"
+  },
+  {
+   "at": 13127,
+   "state": "speaking"
+  },
+  {
+   "at": 16607,
+   "state": "listening"
+  }
+ ],
+ "audioBytes": 266404,
+ "firstAudioMs": 2826,
+ "interrupted": true,
+ "afterInterruptAudio": 185762,
+ "voice": "Puck",
+ "userEnd": 5636,
+ "interruptAt": 8991
+}

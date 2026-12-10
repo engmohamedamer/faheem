@@ -1,0 +1,70 @@
+{
+  "id": "PF-0011",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "في ديمو حقيقي لفهيم حصلت مشكلة: الموديل نادى confirm_action لوحده قبل ما أنا أوافق. السيرفر رفض التنفيذ (يعني بوابة الموافقة شغالة)، بس بعدها فهيم فضل يكرر نفس الاقتراح «جهزت مسودة الإيميل لأحمد واقترحت نقل المعاد… أأكد نقل المعاد؟» تلات مرات ورا بعض.\n\nالمتوقع:\n- فهيم عمره ما ينادي confirm_action قبل ما المستخدم يوافق بصوته أو يدوس على زرار الموافقة.\n- لو التنفيذ اترفض، يسكت ويستنى رد المستخدم، وما يكررش الاقتراح.\n\nالكود المتعلق: server/approvals.ts و server/tools/propose.ts و server/live/persona.ts و server/live/session.ts. مرفق الـ transcript الحقيقي لصوت فهيم في الديمو (التكرار من ثانية 28 لثانية 77).\n\nمهم: مفتاح Gemini ممكن يتحاسب عليه، فما تفتحش أي جلسة Gemini Live وما تكلمش Google أو Telegram الحقيقيين. اتحقق بالـ unit tests والـ typecheck والـ build ووضع FAHEEM_FAKE_GOOGLE بس.",
+  "status": "DONE",
+  "readOnly": false,
+  "attestation": {
+    "recordedVia": "console",
+    "verified": false,
+    "requestId": "f5033371-d70d-4b8d-9e9c-85f5410b3d51",
+    "at": "2026-12-10T13:49:07.844Z"
+  },
+  "activation": {
+    "deferred": false,
+    "keptActive": null,
+    "at": "2026-12-10T13:49:07.848Z",
+    "activatedAt": "2026-12-10T13:52:12.226Z"
+  },
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-10T13:49:07.848Z",
+  "updatedAt": "2026-12-10T13:55:28.322Z",
+  "title": "في ديمو حقيقي لفهيم حصلت مشكلة: الموديل نادى confirm_action لوحده قبل ما أنا أوافق.…",
+  "routingConfidence": "high",
+  "routingReason": "Classified by the user in the YallaFlow console.",
+  "routedAt": "2026-12-10T13:49:08.265Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "sources": [
+    {
+      "id": "SRC-0001",
+      "type": "file",
+      "name": "faheem-voice.txt",
+      "detectedFormat": "txt",
+      "contentAvailability": "native-text",
+      "linkedAt": "2026-12-10T13:49:09.641Z",
+      "workStatusAtLink": "INTAKE",
+      "relationship": "work-input"
+    }
+  ],
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-10T13:55:28.322Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004"
+      ]
+    }
+  ]
+}

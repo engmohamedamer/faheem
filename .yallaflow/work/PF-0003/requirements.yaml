@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem reads and summarizes the user's real Gmail and finds what needs a reply.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:15:15.031Z",
+      "updatedAt": "2026-12-09T20:15:15.031Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Faheem drafts replies and new emails; sending happens only after the user's explicit approval.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:15:15.031Z",
+      "updatedAt": "2026-12-09T20:15:15.031Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "email_search lists messages (sender, subject, date, unread, snippet) for a Gmail query, and email_read returns the plain-text body of one message.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:15:15.031Z",
+      "updatedAt": "2026-12-09T20:15:15.031Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "propose_email shows the full draft (to, subject, body) on the approval sheet; the email is sent through Gmail only after approval, as a reply in the same thread when replying.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:15:15.031Z",
+      "updatedAt": "2026-12-09T20:15:15.031Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "save_draft stores a Gmail draft without sending; an optional recipient allow-list (FAHEEM_SAFE_RECIPIENTS) blocks sending to anyone else.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:15:15.031Z",
+      "updatedAt": "2026-12-09T20:15:15.031Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:15:15.031Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-09T20:15:15.031Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:15:15.031Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:15:15.031Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:15:15.031Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:15:15.031Z"
+}

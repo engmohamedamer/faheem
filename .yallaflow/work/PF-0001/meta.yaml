@@ -1,0 +1,57 @@
+{
+  "id": "PF-0001",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "فهيم: مساعد شخصي بيتكلم مصري بالصوت في الوقت الحقيقي. بيقرا Gmail وGoogle Calendar ويرتب يومك، ويكتشف التعارض والحاجات المستعجلة، ويقترح خطة، وينفذ بعد موافقتك.\n\nRequirements from the developer:\n- محادثة صوتية real-time بالعامية المصرية مع مقاطعة طبيعية (Gemini Live native audio، الصوت الافتراضي Puck وقابل للتغيير).\n- Gmail: يقرا ويلخص ويجهز ردود ومسودات، والإرسال بموافقة صريحة من المستخدم بس.\n- Google Calendar: يعرض اليوم، يكتشف التعارض، يلاقي وقت فاضي، يحجز ويعدل بموافقة.\n- Briefing صباحي ذكي وتوصيات استباقية (أولويات، تعارض، إيميلات محتاجة رد).\n- ذاكرة شخصية وتفضيلات بيحفظها بموافقة المستخدم ويقدر ينساها.\n- مهام وتذكيرات توصل على الموبايل عن طريق Telegram.\n- تنفيذ طلبات متعددة الخطوات بخطة ظاهرة وإيصال حقيقي لكل فعل.\n- قراءة حالة مشروع YallaFlow (read-only) والرد على «وصلنا لفين في تطويرك؟».\n- واجهة صوتية premium: شريط اليوم، صوت مرسوم، كروت كبيرة، شاشة موافقة واضحة.\nالقيود: حساب Google مخصص للتجربة، الأسرار برا Git، مفيش أي فعل خارجي من غير موافقة.\n\nSetup notes for the agent (from the New Project wizard):\nProject: faheem, an empty project; the developer chose TypeScript, Node 22, React, Vite, Gemini Live as the stack, and nothing is generated yet. Development environment: local tools.\nSet up TypeScript, Node 22, React, Vite, Gemini Live in this project with the developer: propose the official way to create it, and run nothing they have not approved.\nNext: review these requirements with the developer, then confirm the local setup and the runtime profile.\nWhen this work item finishes, propose the chosen stack, the development environment and the product goal as project knowledge, citing the generated files and the developer's choice in the New Project wizard (recorded in .yallaflow/config.yaml under project.origin).",
+  "status": "DONE",
+  "readOnly": false,
+  "titleHint": "faheem: فهيم: مساعد شخصي بيتكلم مصري بالصوت في الوقت الحقيقي. بيقرا Gmail…",
+  "activation": {
+    "deferred": false,
+    "keptActive": null,
+    "at": "2026-12-09T19:45:42.166Z",
+    "activatedAt": "2026-12-09T19:50:43.387Z"
+  },
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-09T19:45:42.166Z",
+  "updatedAt": "2026-12-09T20:00:01.034Z",
+  "title": "Foundation: live Egyptian voice conversation with interruption",
+  "routingConfidence": "high",
+  "routingReason": "Foundation slice: the TypeScript workspace, the Gemini Live voice session with interruption and the server/web skeleton. Each further capability is routed as its own bounded item so the board shows them separately.",
+  "routedAt": "2026-12-09T19:50:29.170Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-09T20:00:01.034Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004",
+        "V-005",
+        "V-006"
+      ]
+    }
+  ]
+}

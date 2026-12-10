@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem gives a smart daily briefing: the day, conflicts, emails waiting for a reply, tasks due, and concrete recommendations.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Faheem is proactive: he greets with the briefing at the first conversation of the day and warns before a meeting starts.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Faheem carries out multi-step requests with a visible plan and real receipts.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "briefing returns events, conflicts, free windows, unread emails from people (not newsletters or no-reply senders), due and overdue tasks, upcoming reminders, and rule-based recommendations each tied to its evidence.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "The first session of a local day starts with a spoken briefing without being asked; later sessions that day do not repeat it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "Ten minutes before a calendar event starts, the user gets one alert on the page and on Telegram if linked.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "A multi-step request shows its steps as they run and ends with receipts of what was executed.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:29:48.735Z",
+      "updatedAt": "2026-12-09T20:29:48.735Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-09T20:29:48.735Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:29:48.735Z"
+}

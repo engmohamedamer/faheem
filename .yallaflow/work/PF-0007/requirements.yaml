@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem can answer «وصلنا لفين في تطويرك؟» from the real YallaFlow state of his own project, read-only.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:02:53.664Z",
+      "updatedAt": "2026-12-09T20:02:53.664Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "A tool returns done, in-progress, waiting and not-started work items with titles, the overall completion, latest verification and recent commits, read from yallaflow snapshot --json and git log.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:02:53.664Z",
+      "updatedAt": "2026-12-09T20:02:53.664Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "The integration never changes YallaFlow or Git state: it runs only the read-only snapshot and log commands, with a timeout, without a shell.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:02:53.664Z",
+      "updatedAt": "2026-12-09T20:02:53.664Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "The answer shows on screen as a progress card while Faheem says it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-09T20:02:53.664Z",
+      "updatedAt": "2026-12-09T20:02:53.664Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-09T20:02:53.664Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-09T20:02:53.664Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-09T20:02:53.664Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-09T20:02:53.664Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-09T20:02:53.664Z"
+}

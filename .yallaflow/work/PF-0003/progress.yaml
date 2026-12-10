@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:15:14.610Z",
+      "completedAt": "2026-12-09T20:15:14.610Z",
+      "summary": "Gmail v1 REST over the shared GoogleAuth (scopes gmail.readonly + gmail.compose already requested in PF-0002's consent). Messages are MIME parts in base64url; bodies prefer text/plain, else stripped text/html. Sending builds an RFC 2822 message (UTF-8, base64 body, RFC 2047 encoded subject) with In-Reply-To/References and threadId for replies. Same fakeGoogle for tests."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:15:15.229Z",
+      "completedAt": "2026-12-09T20:15:15.229Z",
+      "summary": "Requirements from the creator's brief (2026-12-09) recorded as REQ/AC."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:26:53.505Z",
+      "completedAt": "2026-12-09T22:36:13.219Z",
+      "summary": "Gmail search/read, approval-gated send and threaded reply, drafts, safe-recipient list."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T22:36:22.113Z",
+      "completedAt": "2026-12-09T22:36:22.113Z",
+      "summary": "41 unit tests, typecheck, build; real runs on faheem.user@example.com: read, send, threaded reply and draft, read back from the Gmail API."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-09T22:36:22.956Z",
+      "completedAt": "2026-12-09T22:36:22.956Z",
+      "summary": "All criteria satisfied."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-09T22:36:22.956Z"
+}

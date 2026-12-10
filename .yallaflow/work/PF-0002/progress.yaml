@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:04:26.605Z",
+      "completedAt": "2026-12-09T20:04:26.605Z",
+      "summary": "No Google credentials yet (dedicated account pending from the creator). Plan: installed-app OAuth loopback (Desktop client, redirect http://127.0.0.1:4700/auth/google/callback, PKCE), scopes calendar.events + calendar.readonly + gmail.readonly + gmail.compose + openid email in one consent; Calendar v3 REST over fetch (no googleapis dependency); fetch injectable so tests run against a fake Google. Testing-mode refresh tokens expire after 7 days: the UI must offer reconnect."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:04:27.174Z",
+      "completedAt": "2026-12-09T20:04:27.174Z",
+      "summary": "Requirements from the creator's brief (2026-12-09) recorded as REQ/AC."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:15:07.214Z",
+      "completedAt": "2026-12-09T22:36:00.952Z",
+      "summary": "Google OAuth (loopback + PKCE) and Calendar tools; test mode now has its own database (faheem-test.sqlite) after the first real run exposed seeded tasks in the real briefing; npm test ignores machine settings."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T22:36:09.847Z",
+      "completedAt": "2026-12-09T22:36:09.847Z",
+      "summary": "41 unit tests, typecheck, build; real runs on faheem.user@example.com: book, conflict, free slots, move, cancel, each after approval, read back from the Calendar API."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-09T22:36:10.842Z",
+      "completedAt": "2026-12-09T22:36:10.842Z",
+      "summary": "All criteria satisfied."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Test mode (FAHEEM_FAKE_GOOGLE=1) now uses its own database file faheem-test.sqlite; the existing faheem.sqlite, filled only by test runs, is renamed to it and the real database starts clean, keeping the two actions executed on the real account",
+      "reason": "First real run on faheem.user@example.com greeted the user with a seeded task and reminder left from test mode: test data must never reach the real account's briefing",
+      "costIfWrong": "Fake tasks, reminders and memories would be presented as real ones in the video and to the user",
+      "createdAt": "2026-12-09T22:31:38.237Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-09T22:36:10.842Z"
+}

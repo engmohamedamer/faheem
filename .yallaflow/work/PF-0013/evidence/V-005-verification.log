@@ -1,0 +1,100 @@
+
+> faheem@0.1.0 test
+> FAHEEM_SAFE_RECIPIENTS= FAHEEM_FAKE_GOOGLE= node --import tsx --test --test-reporter=spec 'server/**/*.test.ts'
+
+(node:2028709) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ spoken approval: Egyptian yes words approve, no words do not (4.495906ms)
+✔ the model cannot approve without the user speaking after the proposal (5.531424ms)
+✔ an action runs at most once, even with a repeated approval (3.590774ms)
+✔ a rejected action cannot be approved later (2.646641ms)
+(node:2028710) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ briefing: conflict, people email with a question, overdue task, no newsletters (171.879828ms)
+✔ briefing without Google says so instead of inventing a day (8.025574ms)
+✔ greets once per local day (3.921719ms)
+✔ meeting alert fires once, within the lead time only (21.487755ms)
+✔ recommend never fabricates: empty data gives no recommendations (6.380896ms)
+(node:2028713) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar_day returns local times and detects the conflict (149.15179ms)
+✔ find_free_slots respects working hours and busy blocks (22.615246ms)
+✔ propose_event only books after approval, and warns about a clash (33.47165ms)
+✔ move and cancel go through approval too (63.344662ms)
+✔ env files: KEY=value lines, quotes, export prefix, comments; empty values are skipped (6.210079ms)
+✔ precedence: environment > project .env > home secrets.env > default (0.832695ms)
+✔ setting() reads the environment live (2.210875ms)
+(node:2028724) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MIME: Arabic subject is RFC 2047 encoded and the body round-trips (3.976799ms)
+✔ body extraction prefers text/plain, falls back to stripped HTML, and drops quotes (3.753671ms)
+✔ search and read real-shaped messages (88.2193ms)
+✔ a reply is only sent after approval, in the same thread with reply headers (10.47352ms)
+✔ safe-recipient list blocks anyone else, and drafts never send (9.983163ms)
+(node:2028735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ conflicts: overlapping meetings are reported once with the overlap window (4.118477ms)
+✔ conflicts: back-to-back, all-day and free (transparent) events do not conflict (0.775587ms)
+✔ free windows: finds the gap after 4 pm when busy 9-16 (3.209574ms)
+✔ free windows: skips gaps shorter than the duration and merges overlaps (0.754764ms)
+✔ ceilQuarter rounds up to 15 minutes (0.505051ms)
+✔ Cairo local time converts both ways (winter, UTC+2) (76.439894ms)
+✔ Cairo summer time is UTC+3 (0.900062ms)
+✔ dayRange spans local midnight to midnight (3.8436ms)
+✔ test mode uses its own database file (7.780854ms)
+(node:2028736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ foldAr unifies common Arabic spellings (10.719382ms)
+✔ remember, recall by variant spelling, forget (13.867042ms)
+✔ duplicates are not stored twice and memory reaches the prompt text (4.576988ms)
+✔ OAuth: PKCE start URL, code exchange, token saved with mode 600, refresh (153.819074ms)
+(node:2028761) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the prompt names services that are not connected so Faheem never invents them (5.357102ms)
+✔ memory reaches the system prompt (70.787922ms)
+✔ without a user name Faheem uses no name and is told not to invent one (21.919707ms)
+✔ the prompt forbids confirming in the same turn or on a yes given before the proposal, and repeating after a refusal (10.920538ms)
+✔ persona studio: the default (هادي, no name, no rules) leaves the prompt exactly as before (20.098319ms)
+✔ persona studio: style lines, name precedence and never-rules reach the prompt (70.507162ms)
+(node:2028772) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ persona routes: read, save, refuse invalid input, serve a sample (fake generator) (205.558667ms)
+✔ a sample that cannot be generated gives a clear 503, not a broken file (65.851084ms)
+(node:2028783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defaults: calm, no name, no rules, a known voice (17.154897ms)
+✔ saved settings survive reopening the same database file and are cleaned (47.439225ms)
+✔ rules may come as text, one per line (0.736701ms)
+✔ invalid input is refused and nothing is saved (11.384738ms)
+✔ a corrupt stored value falls back to the defaults (4.757974ms)
+✔ the Studio name wins over FAHEEM_USER_NAME; empty falls back to it (0.599524ms)
+(node:2028790) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one propose_actions call yields two pending actions; one confirm_action runs both after a spoken yes (146.280666ms)
+✔ a made-up action id is refused (1.920167ms)
+✔ an early confirm_action is refused with await_user and does not tell Faheem to ask again (3.255035ms)
+✔ typed text and notices sent while connecting are kept and delivered in order once setup is confirmed (3.844817ms)
+✔ after confirm_action is refused for lack of a yes, Faheem stays quiet until the user speaks (3.406131ms)
+✔ a tap on the approval sheet or typed text also ends the wait (0.690238ms)
+(node:2028797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tasks: add, list in due order, complete (7.556514ms)
+✔ Telegram: /start links the chat; a due reminder is sent once (121.608002ms)
+✔ reminders survive a restart (they live in the database) and past times are refused (7.836338ms)
+✔ a failed Telegram send is retried, then marked failed; the page alert fires once (10.023853ms)
+✔ a sample is generated once per voice, then served from disk (40.151617ms)
+✔ concurrent requests for the same voice share one generation (25.151767ms)
+✔ an unknown voice is refused before anything is generated or written (2.549607ms)
+✔ a failed generation leaves no file, and the next request tries again (3.897892ms)
+✔ test mode keeps samples apart from real ones, under the data directory (0.903001ms)
+✔ summarize groups work items by state (3.329409ms)
+✔ reads the real project state without changing it (409.577364ms)
+✔ the tool pushes a progress card and returns a speakable summary (369.110509ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2472.148543

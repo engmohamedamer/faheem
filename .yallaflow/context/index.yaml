@@ -1,0 +1,952 @@
+{
+  "schemaVersion": 1,
+  "facts": [
+    {
+      "id": "CTX-0001",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Faheem runs as a local Node 22 TypeScript server that holds the Gemini Live session (api v1beta), all keys and every tool; the React/Vite browser client only streams 16 kHz mic PCM and plays 24 kHz PCM over the /live WebSocket.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0001",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/live/session.ts",
+          "contentHash": "sha256:24d5dd39ef4594448eb3ee36044e8ba21ee5d5a250574f07ce47dce87ec604a2",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "server/main.ts",
+          "contentHash": "sha256:e05050dfd7bfce2d154d92cbb421919de04a6ff646404c1af85ff6683cdf1b9a",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-10T14:28:00.710Z",
+      "verifiedAtCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:00:00.443Z",
+          "workId": "PF-0001",
+          "candidateId": "K-001"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-12-10T14:28:00.710Z",
+          "workId": "PF-0012",
+          "candidateId": "K-004",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "server/live/session.ts",
+              "contentHash": "sha256:b4f6003068d1c32bd670a3bd846fca71c369b8c5ea6789612d3303762d120a14"
+            },
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:43a50c15800c5882c48ffea7866d4450659c7f5bb378760c2468a6164a78da26"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/audio/engine.ts",
+              "contentHash": "sha256:9807c82759e3557021c1dccd546fdc4f20cb54e905acb9770b3db4ec02140a2e"
+            }
+          ],
+          "previousVerifiedAt": "2026-12-09T20:00:00.443Z",
+          "previousVerifiedAtCommit": null
+        }
+      ],
+      "createdAt": "2026-12-09T20:00:00.443Z",
+      "updatedAt": "2026-12-10T14:28:00.710Z"
+    },
+    {
+      "id": "CTX-0002",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Consequential actions (send email, create/move/cancel events) are only proposed; they execute once, after a UI tap or the user's own transcribed yes spoken after the proposal. The model cannot self-approve.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0001",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/approvals.ts",
+          "contentHash": "sha256:835dd3ea60888e47f429b717f322ec2ae267d4790b19a699d7defef2a28601aa",
+          "gitCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/approvals.test.ts",
+          "contentHash": "sha256:53c6851c4b652e6fb169ed4bb754d0ebdf58d35089bebdf2b8db9d3ba3677bca",
+          "gitCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+          "workingTree": "head"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0011",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-10T13:55:21.948Z",
+      "verifiedAtCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:00:00.634Z",
+          "workId": "PF-0001",
+          "candidateId": "K-002"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-12-10T13:55:21.948Z",
+          "workId": "PF-0011",
+          "candidateId": "K-002",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "server/approvals.ts",
+              "contentHash": "sha256:4347f403b1e6889ab3820551bf04f6d93c377b72e430605d89400c5a181606ec"
+            },
+            {
+              "type": "repository",
+              "path": "server/approvals.test.ts",
+              "contentHash": "sha256:53c6851c4b652e6fb169ed4bb754d0ebdf58d35089bebdf2b8db9d3ba3677bca"
+            }
+          ],
+          "previousVerifiedAt": "2026-12-09T20:00:00.634Z",
+          "previousVerifiedAtCommit": null
+        }
+      ],
+      "createdAt": "2026-12-09T20:00:00.634Z",
+      "updatedAt": "2026-12-10T13:55:21.948Z"
+    },
+    {
+      "id": "CTX-0003",
+      "area": "convention",
+      "state": "superseded",
+      "confidence": "confirmed",
+      "summary": "Secrets and settings load from ~/.config/faheem/secrets.env (env overrides) and data lives in ~/.local/share/faheem; nothing secret is in the repository or sent to the browser.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0001",
+        "candidateId": "K-003"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/config.ts",
+          "contentHash": "sha256:eab716e5298200d29a9e374237b073b1f4bd83e4d65002414f042b93ed5b7820"
+        },
+        {
+          "type": "repository",
+          "path": ".gitignore",
+          "contentHash": "sha256:dc3326b83ec2e45bb5a66633fa492999f31a6b52b3396a871bea4ced4d5ba79b"
+        }
+      ],
+      "verifiedAt": "2026-12-09T20:00:00.822Z",
+      "verifiedAtCommit": null,
+      "supersedes": [],
+      "supersededBy": "CTX-0012",
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:00:00.822Z",
+          "workId": "PF-0001",
+          "candidateId": "K-003"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-10T12:19:28.793Z",
+          "supersededBy": "CTX-0012",
+          "workId": "PF-0010",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-09T20:00:00.822Z",
+      "updatedAt": "2026-12-10T12:19:28.793Z"
+    },
+    {
+      "id": "CTX-0004",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Faheem's system prompt always lists the services that are not connected (Google Calendar, Gmail, Telegram), and the model must say so instead of guessing about schedules or mail.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0004",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/live/persona.ts",
+          "contentHash": "sha256:c27adefee7502f0f1a7c5464197917b51ced7b20e319c7e316cd283e4905172e",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/persona.test.ts",
+          "contentHash": "sha256:d4dcbf67eb0d2cd66eab6c671f7ef267fa27fd591a4f72ae910ef4e000eadd26",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-10T14:28:01.135Z",
+      "verifiedAtCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:02:36.824Z",
+          "workId": "PF-0004",
+          "candidateId": "K-001"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-12-10T14:28:01.135Z",
+          "workId": "PF-0012",
+          "candidateId": "K-005",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "server/live/persona.ts",
+              "contentHash": "sha256:f69a280cd6a4b4ea6e3ac3de29258a4bdc9021b2c7fb1b72e10429961d49e52e",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/persona.test.ts",
+              "contentHash": "sha256:2efdce7585bfc6b438ed347c2a9db7d94ab178a3aaca028ad7853842201e8c20",
+              "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+              "workingTree": "untracked"
+            }
+          ],
+          "previousVerifiedAt": "2026-12-09T20:02:36.824Z",
+          "previousVerifiedAtCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17"
+        }
+      ],
+      "createdAt": "2026-12-09T20:02:36.824Z",
+      "updatedAt": "2026-12-10T14:28:01.135Z"
+    },
+    {
+      "id": "CTX-0005",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Personal memory is a SQLite table searched with Arabic spelling folding (no embeddings, no cost); the latest 40 facts are injected into every Live session's system prompt.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0004",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/tools/memory.ts",
+          "contentHash": "sha256:eb0f39517c1a5dce447f9d981573e8ce244d4d68f6663d7b303a4900a9d7b85a",
+          "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/extensions.ts",
+          "contentHash": "sha256:0611777c7d669f5ce423582ada9a16804e0364e81ac6ff43f819b9b5861c23c2",
+          "gitCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-09T20:02:37.240Z",
+      "verifiedAtCommit": "5a1af55390e0c9be657ccc4e816ed5b062acce17",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:02:37.240Z",
+          "workId": "PF-0004",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-09T20:02:37.240Z",
+      "updatedAt": "2026-12-09T20:02:37.240Z"
+    },
+    {
+      "id": "CTX-0006",
+      "area": "integration",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Faheem reads his own development state read-only: development_status runs yallaflow snapshot --json and git log via execFile (no shell, 15 s timeout) in FAHEEM_YALLAFLOW_PROJECT (default ~/demo/faheem) and shows a progress card.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0007",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/tools/yallaflow.ts",
+          "contentHash": "sha256:b9367f8cd4ea9c905ebce20f51db6917ea220282c3af29e5837ac38e0c368b53",
+          "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/yallaflow.test.ts",
+          "contentHash": "sha256:1f9e8e5120213b3fff9fb31fd5388a0310b37d914c5c337ac0ba71b2a8109b4b",
+          "gitCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-09T20:04:06.555Z",
+      "verifiedAtCommit": "9b713053cecf4926d9e2c8e0d878d88c5d65adb3",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:04:06.555Z",
+          "workId": "PF-0007",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-09T20:04:06.555Z",
+      "updatedAt": "2026-12-09T20:04:06.555Z"
+    },
+    {
+      "id": "CTX-0007",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Briefing recommendations are deterministic rules over real data (conflicts, people emails asking something, overdue tasks, due tasks + first free window, next meeting within 2 h), each carrying evidence ids; the voice model only phrases them.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0006",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/tools/briefing.ts",
+          "contentHash": "sha256:6d6509bf618607314ee07b3ac84fc3bf5a3220440de8bf52361635cd14d4de0f",
+          "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/briefing.test.ts",
+          "contentHash": "sha256:e31d8d6588bfb50b4e5ca1cb8dbd9979bd80f4cfdc279826bd178495f69e46c0",
+          "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-09T20:34:13.363Z",
+      "verifiedAtCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:34:13.363Z",
+          "workId": "PF-0006",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-09T20:34:13.363Z",
+      "updatedAt": "2026-12-09T20:34:13.363Z"
+    },
+    {
+      "id": "CTX-0008",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Proactivity: the first Live session of each local day opens with the briefing unprompted (settings key briefing.lastDay, FAHEEM_AUTO_BRIEFING=0 disables it), and each calendar event gets one alert 10 minutes before it starts (page + Telegram when linked).",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0006",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/tools/briefing.ts",
+          "contentHash": "sha256:6d6509bf618607314ee07b3ac84fc3bf5a3220440de8bf52361635cd14d4de0f",
+          "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/extensions.ts",
+          "contentHash": "sha256:3735685de5af80e50d2da881aa57f4573f4f3c51b486fdbc4efc7dd85e05a3bd",
+          "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-09T20:34:13.796Z",
+      "verifiedAtCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:34:13.796Z",
+          "workId": "PF-0006",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-09T20:34:13.796Z",
+      "updatedAt": "2026-12-09T20:34:13.796Z"
+    },
+    {
+      "id": "CTX-0009",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Faheem's UI follows concept B «شريط اليوم»: palette #0a0d14 / amber #ffb547 (Faheem) / red #ff5a4e (trouble) / teal #3fd0b4 (done), Readex Pro self-hosted via @fontsource, the day track as the centre, a cream paper approval sheet, teal receipts; the page fits the viewport (100vh) down to 1366x768.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0008",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "web/src/style.css",
+          "contentHash": "sha256:6107f4e6c0396ef9ac59902fbf1a7ea5dfc94bb51a101391d22a880f2d39c5fb",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "web/src/App.tsx",
+          "contentHash": "sha256:854a6f770e4dab76c2a78b23682498a0f5eafb8faaf654adff60ebf5ee60d48d",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "bash <scratch>/smoke-ui.sh (passed)",
+          "workId": "PF-0012",
+          "verificationRunId": "V-005"
+        }
+      ],
+      "verifiedAt": "2026-12-10T14:28:01.526Z",
+      "verifiedAtCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T20:43:03.652Z",
+          "workId": "PF-0008",
+          "candidateId": "K-001"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-12-10T14:28:01.526Z",
+          "workId": "PF-0012",
+          "candidateId": "K-006",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "web/src/style.css",
+              "contentHash": "sha256:c8ac15ccc40e86a2bc9c60d81196b026817d48478d40cb355e6e71ea65356ba1",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/components/DayTrack.tsx",
+              "contentHash": "sha256:a0997aab4c0dc639ea987825cf674a511b1e4fd153997e0ee1b18678eb11cf3e",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:41ac4f1dd07bdd11969f49f5beb31472a7f7d11f6552afa1a5eb83e6cb3fa6a9",
+              "gitCommit": "b2a09cbe30db629df629fff0200307fe7cc70681",
+              "workingTree": "modified"
+            }
+          ],
+          "previousVerifiedAt": "2026-12-09T20:43:03.652Z",
+          "previousVerifiedAtCommit": "b2a09cbe30db629df629fff0200307fe7cc70681"
+        }
+      ],
+      "createdAt": "2026-12-09T20:43:03.652Z",
+      "updatedAt": "2026-12-10T14:28:01.526Z"
+    },
+    {
+      "id": "CTX-0010",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Test mode (FAHEEM_FAKE_GOOGLE=1) stores everything in its own faheem-test.sqlite and npm test clears FAHEEM_SAFE_RECIPIENTS/FAHEEM_FAKE_GOOGLE, so seeded data never reaches the real account and tests never depend on this machine's secrets.env.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0002",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/db.ts",
+          "contentHash": "sha256:a8a6f622bf88743c5bea31e883558633d579d9a5131a028355a619189ac400ba",
+          "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "package.json",
+          "contentHash": "sha256:62099a744e81f7ccd898f245dc6f8e294e9e6a7d8e8a9940975599d3b4722e92",
+          "gitCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-09T22:36:11.479Z",
+      "verifiedAtCommit": "165c435a61d522084a5913621865e519fdfbbe02",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T22:36:11.479Z",
+          "workId": "PF-0002",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-09T22:36:11.479Z",
+      "updatedAt": "2026-12-09T22:36:11.479Z"
+    },
+    {
+      "id": "CTX-0011",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Node 22 gives each resolved address 250 ms to connect; on this network api.telegram.org's IPv6 is unreachable and IPv4 needs ~300-400 ms, so the server raises the window to 2 s (net.setDefaultAutoSelectFamilyAttemptTimeout) and reminders retry Telegram 3 times, 30 s apart.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0005",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/main.ts",
+          "contentHash": "sha256:4c7e68830e134a1c2ab24683d045cb968eedb002e6d081909d939ae19f2f660c",
+          "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/tools/tasks.ts",
+          "contentHash": "sha256:c42a670cd53381d66130caa8d9a00576344fbbd060bdb29f9a13ea7841774a61",
+          "gitCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-09T23:04:42.143Z",
+      "verifiedAtCommit": "8f892af2c592e2288ec0893c0d8de7f559f4f327",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-09T23:04:42.143Z",
+          "workId": "PF-0005",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-09T23:04:42.143Z",
+      "updatedAt": "2026-12-09T23:04:42.143Z"
+    },
+    {
+      "id": "CTX-0012",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Settings resolve by precedence: environment variables > project-root .env > ~/.config/faheem/secrets.env > default (server/config.ts setting()); a key with an empty value in a file counts as unset; file values are never copied into process.env. Data lives in ~/.local/share/faheem (FAHEEM_DATA_DIR); .env and *.env are git-ignored, .env.example lists every setting; nothing secret is in the repository or sent to the browser.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0010",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/config.ts",
+          "symbol": "setting",
+          "contentHash": "sha256:b8c2dafcce2c394ab78728b33175f921deadeef78e6cc70aa192b178266c7f33",
+          "gitCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": ".gitignore",
+          "contentHash": "sha256:214b9bf4725422c17dcfc3f107ecbd9e986667b6687be6c67a62b62c158188ff",
+          "gitCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": ".env.example",
+          "contentHash": "sha256:a449edbbbf609760572e2739939fec136e5dc85f54a3b6b761152e5c375389d8",
+          "gitCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+          "workingTree": "head"
+        },
+        {
+          "type": "runtime",
+          "description": "bash <scratch>/prec.sh (passed)",
+          "workId": "PF-0010",
+          "verificationRunId": "V-003"
+        }
+      ],
+      "verifiedAt": "2026-12-10T12:19:28.793Z",
+      "verifiedAtCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+      "supersedes": [
+        "CTX-0003"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T12:19:28.793Z",
+          "workId": "PF-0010",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0003"
+        }
+      ],
+      "createdAt": "2026-12-10T12:19:28.793Z",
+      "updatedAt": "2026-12-10T12:19:28.793Z"
+    },
+    {
+      "id": "CTX-0013",
+      "area": "convention",
+      "state": "superseded",
+      "confidence": "confirmed",
+      "summary": "FAHEEM_USER_NAME defaults to empty: the persona then uses no name and tells the model not to invent one (server/live/persona.ts userRefs); FAHEEM_YALLAFLOW_PROJECT defaults to the project root.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0010",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/live/persona.ts",
+          "symbol": "userRefs",
+          "contentHash": "sha256:c8baa6a33816770e11a73b052d12b644b47b9e73ee59b147be25a7a944265126",
+          "gitCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "server/config.ts",
+          "contentHash": "sha256:b8c2dafcce2c394ab78728b33175f921deadeef78e6cc70aa192b178266c7f33",
+          "gitCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "server/persona.test.ts",
+          "contentHash": "sha256:b2d99756b24d88f1b23b04a0d0760d0f23e429d833f3d34d116df09ac59d0446",
+          "gitCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+          "workingTree": "head"
+        }
+      ],
+      "verifiedAt": "2026-12-10T12:19:29.101Z",
+      "verifiedAtCommit": "c5d1ef6fb7bda5510dd803872bdeac8806e34ee8",
+      "supersedes": [],
+      "supersededBy": "CTX-0017",
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T12:19:29.101Z",
+          "workId": "PF-0010",
+          "candidateId": "K-002"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-10T14:28:00.282Z",
+          "supersededBy": "CTX-0017",
+          "workId": "PF-0012",
+          "candidateId": "K-003"
+        }
+      ],
+      "createdAt": "2026-12-10T12:19:29.101Z",
+      "updatedAt": "2026-12-10T14:28:00.282Z"
+    },
+    {
+      "id": "CTX-0014",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "When confirm_action is refused because the user has not answered the proposal yet (approveByVoice code awaiting_user, tool result await_user), the Live bridge mutes Faheem's audio and transcripts until the user speaks, types, or taps the approval sheet, so the proposal is never repeated; the prompt forbids calling confirm_action in the same turn as the question or on a yes given before the proposal.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0011",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/live/session.ts",
+          "contentHash": "sha256:24d5dd39ef4594448eb3ee36044e8ba21ee5d5a250574f07ce47dce87ec604a2",
+          "gitCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/tools/core.ts",
+          "contentHash": "sha256:f334bd07dfc722ecdc9af32124c373c6d878eb24ffcb9ea9d38fc074e2b4f64a",
+          "gitCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/approvals.ts",
+          "contentHash": "sha256:835dd3ea60888e47f429b717f322ec2ae267d4790b19a699d7defef2a28601aa",
+          "gitCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0011",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-10T13:55:21.042Z",
+      "verifiedAtCommit": "8152e7c6a16333d3cd8ab08667a759edbc359624",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T13:55:21.042Z",
+          "workId": "PF-0011",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-10T13:55:21.042Z",
+      "updatedAt": "2026-12-10T13:55:21.042Z"
+    },
+    {
+      "id": "CTX-0015",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "«استوديو الشخصية» settings (voice, style هادي/مرح/رسمي, user name, up to 20 never-rules of 200 chars) are stored as JSON in the SQLite settings table under key 'persona' and read at every Live session start, so changes apply from the next conversation; the server, not the browser, picks the session voice. هادي is the default and leaves the system prompt unchanged; never-rules are added after the approval rules as extra restrictions that cannot loosen them.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0012",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/personaSettings.ts",
+          "contentHash": "sha256:cb9ac21d52855d960c65cf0346a8953c7a7d8b54b1fec58eca2fff6c7da0ecff",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/live/persona.ts",
+          "contentHash": "sha256:c27adefee7502f0f1a7c5464197917b51ced7b20e319c7e316cd283e4905172e",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/main.ts",
+          "contentHash": "sha256:e05050dfd7bfce2d154d92cbb421919de04a6ff646404c1af85ff6683cdf1b9a",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0012",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-10T14:27:59.340Z",
+      "verifiedAtCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T14:27:59.340Z",
+          "workId": "PF-0012",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-10T14:27:59.340Z",
+      "updatedAt": "2026-12-10T14:27:59.340Z"
+    },
+    {
+      "id": "CTX-0016",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Voice samples for the Studio are generated only on request (GET /api/voices/<voice>/sample) by one short Gemini Live session with the conversation model and that voice, then cached as 24 kHz WAV under <dataDir>/voice-samples (outside Git) and never regenerated; FAHEEM_FAKE_GOOGLE=1 uses a fake tone generator and a separate voice-samples-test folder, so tests never call Gemini.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0012",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/voiceSamples.ts",
+          "contentHash": "sha256:a2882046d7616f42969a6d5b5955914426fba87aab47fb0b692b4b4a9981469f",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/extensions.ts",
+          "symbol": "personaRoute",
+          "contentHash": "sha256:d9f72cae10fbdb851928ad7071fcaabb6496d77cd0ec8ea02cfa6a68f8f42282",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "bash <scratch>/smoke.sh (passed)",
+          "workId": "PF-0012",
+          "verificationRunId": "V-004"
+        }
+      ],
+      "verifiedAt": "2026-12-10T14:27:59.810Z",
+      "verifiedAtCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T14:27:59.810Z",
+          "workId": "PF-0012",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-10T14:27:59.810Z",
+      "updatedAt": "2026-12-10T14:27:59.810Z"
+    },
+    {
+      "id": "CTX-0017",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "The name Faheem uses is the one saved in «استوديو الشخصية», else FAHEEM_USER_NAME (empty by default), else none: the persona then uses no name and tells the model not to invent one (server/personaSettings.ts effectiveUserName, server/live/persona.ts userRefs); FAHEEM_YALLAFLOW_PROJECT defaults to the project root.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0012",
+        "candidateId": "K-003"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/personaSettings.ts",
+          "contentHash": "sha256:cb9ac21d52855d960c65cf0346a8953c7a7d8b54b1fec58eca2fff6c7da0ecff",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "server/live/persona.ts",
+          "contentHash": "sha256:c27adefee7502f0f1a7c5464197917b51ced7b20e319c7e316cd283e4905172e",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "server/config.ts",
+          "contentHash": "sha256:b8c2dafcce2c394ab78728b33175f921deadeef78e6cc70aa192b178266c7f33",
+          "gitCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+          "workingTree": "head"
+        }
+      ],
+      "verifiedAt": "2026-12-10T14:28:00.282Z",
+      "verifiedAtCommit": "80321a3658efcd9ac7c2c3f26ba07afdf6239cbd",
+      "supersedes": [
+        "CTX-0013"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T14:28:00.282Z",
+          "workId": "PF-0012",
+          "candidateId": "K-003",
+          "supersedes": "CTX-0013"
+        }
+      ],
+      "createdAt": "2026-12-10T14:28:00.282Z",
+      "updatedAt": "2026-12-10T14:28:00.282Z"
+    },
+    {
+      "id": "CTX-0018",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Doc images live in docs/screenshots (indexed in its README.md). Before one is committed it is viewed and personal data is blurred with PIL: Google account avatar and account chip, personal addresses, Google Cloud project ids and numbers, API key and OAuth client ids, the user's real name. Only the demo account's address may stay visible. Setup docs name the Google Cloud and AI Studio menus as the console showed them in December 2026.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0013",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "docs/screenshots/README.md",
+          "contentHash": "sha256:5ab4a21b8b3fd9e75793f1d19e0a55da559194a87ec6a26033a77e883bc70993",
+          "gitCommit": "3d6b3f5dba60debdcca5c1ce2c9c7c70ff2a886f",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "docs/setup-google.md",
+          "contentHash": "sha256:d67b89af0ce03c04e9f1ab4df989ae8053aabcf478d9f9aff7c28504f53746c2",
+          "gitCommit": "3d6b3f5dba60debdcca5c1ce2c9c7c70ff2a886f",
+          "workingTree": "head"
+        }
+      ],
+      "verifiedAt": "2026-12-10T15:20:13.071Z",
+      "verifiedAtCommit": "3d6b3f5dba60debdcca5c1ce2c9c7c70ff2a886f",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-10T15:20:13.071Z",
+          "workId": "PF-0013",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-10T15:20:13.071Z",
+      "updatedAt": "2026-12-10T15:20:13.071Z"
+    }
+  ],
+  "updatedAt": "2026-12-10T15:20:13.071Z"
+}

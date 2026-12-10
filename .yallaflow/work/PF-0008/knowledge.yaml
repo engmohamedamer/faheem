@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Faheem's UI follows concept B «شريط اليوم»: palette #0a0d14 / amber #ffb547 (Faheem) / red #ff5a4e (trouble) / teal #3fd0b4 (done), Readex Pro self-hosted via @fontsource, the day track as the centre, a cream paper approval sheet, teal receipts; the page fits the viewport (100vh) down to 1366x768.",
+      "evidence": [
+        "web/src/style.css",
+        "web/src/components/DayTrack.tsx",
+        "web/src/App.tsx"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-09T20:43:03.491Z",
+      "factId": "CTX-0009",
+      "promotedAt": "2026-12-09T20:43:03.652Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-09T20:43:03.652Z",
+  "reviewedAt": "2026-12-09T20:43:03.652Z"
+}

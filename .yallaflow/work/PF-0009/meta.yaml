@@ -1,0 +1,65 @@
+{
+  "id": "PF-0009",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Typed text and system notices sent before the Live session is connected (or while it reconnects) are silently dropped",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-09T23:04:47.962Z",
+  "updatedAt": "2026-12-09T23:11:07.502Z",
+  "title": "Typed text and system notices sent before the Live session is connected (or while it reconnects) are silently dropped",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-09T23:04:47.988Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-09T23:10:10.808Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004"
+      ]
+    },
+    {
+      "completedAt": "2026-12-09T23:11:07.502Z",
+      "verificationRunIds": [
+        "V-005",
+        "V-006",
+        "V-007",
+        "V-008"
+      ]
+    }
+  ],
+  "lastInvalidationAt": "2026-12-09T23:10:32.624Z",
+  "lifecycleHistory": [
+    {
+      "action": "reopen",
+      "fromStage": "DONE",
+      "toStage": "IMPLEMENTATION",
+      "reason": "Verification V-002 (tsc --noEmit) failed on server/session.test.ts (assert.deepEqual on an empty array literal typed never) and the item was finished anyway; fix the test typing and verify again",
+      "changedAt": "2026-12-09T23:10:32.624Z"
+    }
+  ]
+}

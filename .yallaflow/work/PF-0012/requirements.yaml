@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Voice choice with preview. The user picks one of the 8 Gemini Live voices (VOICES) and can hear a short sample before saving.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Speaking style.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "The name Faheem calls the user.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "\"Never do\" rules.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Persistence and application.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "Design and tests.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "The Studio lists the 8 voices; each has «اسمع», which plays that voice's sample; the selection is saved only with «احفظ».",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "A voice's sample is generated only when «اسمع» is pressed for that voice. Generation is one short Live session with the conversation model and that voice, saying the fixed sentence «أهلًا، أنا فهيم. ده صوتي، لو عجبك احفظه.» The sample is stored on disk and never generated again; concurrent requests for the same voice cause one generation.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "question",
+          "question": "Q-002"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "An unknown voice name is refused (404) without generating anything. Without a Gemini key and without a cached sample, the page shows a clear error instead of sound.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-001",
+      "statement": "The next conversation uses the saved voice. The browser no longer chooses it, and localStorage is no longer used for it.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "question",
+          "question": "Q-004"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-002",
+      "statement": "Three styles: هادي (default; the prompt is exactly today's behaviour), مرح (light humour without getting longer), رسمي (polite Egyptian with «حضرتك», no jokes, not Modern Standard Arabic). The chosen style changes the system prompt of the next session.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "question",
+          "question": "Q-003"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-003",
+      "statement": "A name saved in the Studio overrides FAHEEM_USER_NAME. With an empty Studio name, FAHEEM_USER_NAME is used. With both empty, Faheem uses no name and is told not to invent one (today's behaviour).",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "question",
+          "question": "Q-001"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-004",
+      "statement": "Rules are written by hand, one per line, up to 20 rules of up to 200 characters each; blank lines are dropped. Over the limits, saving is refused with a clear Arabic message.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "question",
+          "question": "Q-004"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-004",
+      "statement": "The rules appear in the system prompt as extra restrictions, after the work rules, stating that they never loosen the approval gate or any other rule.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        },
+        {
+          "type": "question",
+          "question": "Q-004"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-009",
+      "requirement": "REQ-005",
+      "statement": "Settings are saved in the local SQLite database (settings table) and survive a server restart. Invalid input (unknown voice or style) is refused and nothing is saved.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-010",
+      "requirement": "REQ-005",
+      "statement": "A change applies from the next conversation. If a conversation is running while saving, the page says «هيتطبق من المحادثة الجاية».",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-011",
+      "requirement": "REQ-006",
+      "statement": "The page follows the dark «شريط اليوم» design (palette variables, Readex Pro, RTL) and fits the viewport down to 1366x768.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    },
+    {
+      "id": "AC-012",
+      "requirement": "REQ-006",
+      "statement": "Unit tests cover settings validation and persistence, prompt building per style/name/rules, the sample cache (one generation, shared in-flight, unknown voice refused, no partial file on failure) and the HTTP routes. Typecheck and build pass. No real Gemini call is made during development or tests.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Specification"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-10T14:17:40.524Z",
+      "updatedAt": "2026-12-10T14:17:40.524Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-009",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-010",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-011",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-012",
+      "at": "2026-12-10T14:17:40.524Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-10T14:17:40.524Z"
+}

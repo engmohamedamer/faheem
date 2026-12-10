@@ -1,0 +1,5 @@
+executed: 0 pending: 1
+refusal text: {"results":[{"id":"A-688987","ok":false,"code":"awaiting_user","error":"المستخدم لسه ما وافقش بصوته بعد الاقتراح. إنت سألته خلاص: متكررش الاقتراح ولا السؤال ومتقولش حاجة، استنى رده.","heard":""}],"await_user":true}
+audio chunks forwarded to the speaker: 1 | faheem transcripts: 1
+(node:1913811) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-10T13:53:08.320Z",
+      "completedAt": "2026-12-10T13:53:08.320Z",
+      "summary": "Approval gate: server/approvals.ts approveByVoice refuses when no user speech after the proposal, but its refusal text tells the model to 'ask him explicitly'. confirm_action (server/tools/core.ts) is a blocking tool, so every refusal response makes Gemini generate a new spoken turn (server/live/session.ts sendToolResponse). Prompt (persona.ts) and propose_actions next-hint only say 'when he agrees call confirm_action'.",
+      "evidence": [
+        "server/approvals.ts",
+        "server/tools/core.ts",
+        "server/live/session.ts",
+        "server/live/persona.ts",
+        "server/tools/propose.ts"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-10T13:53:21.534Z",
+      "completedAt": "2026-12-10T13:53:21.534Z",
+      "summary": "Reproduced offline (fake Live session + real registry/approvals, FAHEEM_FAKE_GOOGLE): user yes said before the proposal does not count (gate holds, 0 executed), but each early confirm_action returns a refusal that says 'اسأله صراحة واستنى رده'; confirm_action is a blocking tool so Gemini answers every tool response with a new turn, and LiveBridge forwards that audio — 3 repeated questions reach the speaker, matching SRC-0001 28.7s-77s. Root cause: (1) prompt/tool text never forbids calling confirm_action in the same turn as the question or on a yes given before the proposal; (2) the refusal text itself instructs the model to ask again; (3) nothing on the server keeps Faheem quiet after a refusal until the user speaks. Fix direction: refusal returns await_user and says do not repeat; LiveBridge mutes model output after such a refusal until user input (speech, typed text, or approval-sheet notice); tighten prompt/tool/propose hints.",
+      "evidence": [
+        "server/approvals.ts:57-66",
+        "server/live/session.ts:352-370",
+        "server/tools/core.ts",
+        "runtime:offline repro script with fake Live session forwarded 3 repeated questions and executed 0 actions"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-10T13:54:38.907Z",
+      "completedAt": "2026-12-10T13:54:38.907Z",
+      "summary": "approveByVoice refusal now returns code awaiting_user with text 'you already asked: do not repeat, wait'; confirm_action returns await_user when nothing ran for that reason; LiveBridge mutes model audio and transcripts after such a refusal until the user speaks, types, or taps the approval sheet (step shows 'waiting', not failed); prompt, confirm_action description and propose_actions hint forbid calling confirm_action in the same turn as the question or on a yes given before the proposal. Regression tests in propose/session/persona tests.",
+      "evidence": [
+        "server/approvals.ts",
+        "server/tools/core.ts",
+        "server/live/session.ts",
+        "server/live/persona.ts",
+        "server/tools/propose.ts",
+        "server/session.test.ts",
+        "server/propose.test.ts",
+        "server/persona.test.ts"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-10T13:55:07.760Z",
+      "completedAt": "2026-12-10T13:55:07.760Z",
+      "summary": "Fresh runs: npm test 51/51 (V-001), typecheck (V-002), build (V-003), offline FAHEEM_FAKE_GOOGLE reproduction now forwards 1 question instead of 3 and executes nothing (V-004). No real Gemini Live session by the developer's instruction (limitation recorded).",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-002",
+        "verification:V-003",
+        "verification:V-004"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-10T13:55:07.760Z"
+}

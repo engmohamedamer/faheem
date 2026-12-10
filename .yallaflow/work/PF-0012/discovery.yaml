@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "limitations": [
+    {
+      "id": "DL-001",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "liveSampleGenerator (the real one-shot Gemini Live sample) was never executed; only the injected fake generator ran in tests and the fake-mode smoke tests. Live sessions with the saved voice/prompt were not started either.",
+      "reason": "The developer forbade any real Gemini call during development; they will try two real voices themselves.",
+      "recordedAt": "2026-12-10T14:26:57.358Z"
+    }
+  ],
+  "updatedAt": "2026-12-10T14:26:57.358Z"
+}

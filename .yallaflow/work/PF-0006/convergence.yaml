@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-09T20:34:12.592Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "buildBriefing aggregates events, conflicts, free windows, unread people emails (automated senders filtered), due/overdue tasks and reminders; recommend() emits conflict/reply/overdue/focus/next items each with evidence ids, and nothing on empty data. Unit tests cover all of it; the browser briefing card showed the conflict and Ahmed's question.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/briefing.ts",
+              "contentHash": "sha256:6d6509bf618607314ee07b3ac84fc3bf5a3220440de8bf52361635cd14d4de0f",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/briefing.test.ts",
+              "contentHash": "sha256:e31d8d6588bfb50b4e5ca1cb8dbd9979bd80f4cfdc279826bd178495f69e46c0",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0006",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v001/02-morning-briefing.png"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "shouldGreet is true once per local day; the first live session opened unprompted with the briefing (conflict + Ahmed's email + «تحب نبدأ بالأهم؟») and the second session stayed silent.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/briefing.ts",
+              "contentHash": "sha256:6d6509bf618607314ee07b3ac84fc3bf5a3220440de8bf52361635cd14d4de0f",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/extensions.ts",
+              "contentHash": "sha256:3735685de5af80e50d2da881aa57f4573f4f3c51b486fdbc4efc7dd85e05a3bd",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "server/main.ts",
+              "contentHash": "sha256:ba83b96af9d827db46a56662b267d276acc59f76cae4170bfa4e4e20935adf67",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-09 two consecutive live sessions via scripts/e2e/text.mjs"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "dueMeetingAlerts fires once per event within 10 minutes (unit test); at runtime a Standup booked by voice 8 minutes ahead produced one page alert «كمان 6 دقايق». The Telegram branch uses the same Telegram.send covered by PF-0005 tests; it runs only when linked, and no bot is linked yet.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/briefing.ts",
+              "contentHash": "sha256:6d6509bf618607314ee07b3ac84fc3bf5a3220440de8bf52361635cd14d4de0f",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "server/briefing.test.ts",
+              "contentHash": "sha256:e31d8d6588bfb50b4e5ca1cb8dbd9979bd80f4cfdc279826bd178495f69e46c0",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "2026-12-09 page alert ev10 «Standup» via scratch listener"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "A multi-step request (reply + book + reminder) in the browser showed the server-generated step list, one approval sheet, and after approval two ✓ receipts (email sent, event booked).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/live/session.ts",
+              "contentHash": "sha256:d274848abaa14709eb0f211890df566db20ce345672a802792b791b50959a212",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "head"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/App.tsx",
+              "contentHash": "sha256:20fad5f4895fc0ded7bdd71f851e95cdd9eb884108b717228cd4f6147a10088d",
+              "gitCommit": "14ac178ea13509b5441c830ccdc38a184a3ec1ff",
+              "workingTree": "modified"
+            },
+            {
+              "type": "reference",
+              "ref": "<workspace>/projects/faheem/raw/app-v001/04-receipts.png"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-09T20:34:12.592Z"
+}

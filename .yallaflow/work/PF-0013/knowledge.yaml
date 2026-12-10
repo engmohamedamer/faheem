@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Doc images live in docs/screenshots (indexed in its README.md). Before one is committed it is viewed and personal data is blurred with PIL: Google account avatar and account chip, personal addresses, Google Cloud project ids and numbers, API key and OAuth client ids, the user's real name. Only the demo account's address may stay visible. Setup docs name the Google Cloud and AI Studio menus as the console showed them in December 2026.",
+      "evidence": [
+        "docs/screenshots/README.md",
+        "docs/setup-google.md"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-10T15:20:06.043Z",
+      "factId": "CTX-0018",
+      "promotedAt": "2026-12-10T15:20:13.071Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-10T15:20:13.071Z",
+  "reviewedAt": "2026-12-10T15:20:13.071Z"
+}

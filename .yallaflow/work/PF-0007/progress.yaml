@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:02:53.307Z",
+      "completedAt": "2026-12-09T20:02:53.307Z",
+      "summary": "yallaflow snapshot --json (schema yallaflow.snapshot/1) gives completion, counts and per-item id/title/state/stage/completion/latestVerification/nextAction/blocker; read-only. git log gives recent commits. Both run via execFile with a timeout (no shell). Project path from FAHEEM_YALLAFLOW_PROJECT (default ~/demo/faheem)."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:02:53.831Z",
+      "completedAt": "2026-12-09T20:02:53.831Z",
+      "summary": "Requirements from the creator's brief (2026-12-09) recorded as REQ/AC."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:04:02.071Z",
+      "completedAt": "2026-12-09T20:04:02.071Z",
+      "summary": "development_status tool (snapshot + git log, read-only), progress card in the UI."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:04:05.707Z",
+      "completedAt": "2026-12-09T20:04:05.707Z",
+      "summary": "20 unit tests incl. a real read of this project that asserts no state change; typecheck and build; live question answered from the real board."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-09T20:04:06.207Z",
+      "completedAt": "2026-12-09T20:04:06.207Z",
+      "summary": "All criteria satisfied."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-09T20:04:06.207Z"
+}

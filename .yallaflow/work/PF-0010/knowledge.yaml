@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Settings resolve by precedence: environment variables > project-root .env > ~/.config/faheem/secrets.env > default (server/config.ts setting()); a key with an empty value in a file counts as unset; file values are never copied into process.env. Data lives in ~/.local/share/faheem (FAHEEM_DATA_DIR); .env and *.env are git-ignored, .env.example lists every setting; nothing secret is in the repository or sent to the browser.",
+      "evidence": [
+        "server/config.ts#setting",
+        ".gitignore",
+        ".env.example",
+        "verification:V-003"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0003"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-10T12:19:24.690Z",
+      "factId": "CTX-0012",
+      "promotedAt": "2026-12-10T12:19:28.793Z",
+      "target": "context/conventions.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "FAHEEM_USER_NAME defaults to empty: the persona then uses no name and tells the model not to invent one (server/live/persona.ts userRefs); FAHEEM_YALLAFLOW_PROJECT defaults to the project root.",
+      "evidence": [
+        "server/live/persona.ts#userRefs",
+        "server/config.ts",
+        "server/persona.test.ts"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-10T12:19:24.899Z",
+      "factId": "CTX-0013",
+      "promotedAt": "2026-12-10T12:19:29.101Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-10T12:19:29.101Z",
+  "reviewedAt": "2026-12-10T12:19:29.101Z"
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-12-10T14:20:32.674Z",
+      "note": "راجعت المواصفات: الـ 6 متطلبات والـ 12 معيار مطابقين لطلبي ولإجاباتي على الأسئلة الأربعة. العينة بتتولد بس لما المستخدم يدوس «اسمع» ومتخزنة، والتستات بـ fake. خزن العينات في مجلد البيانات برا Git. موافق.",
+      "provenance": {
+        "via": "console",
+        "identity": "not verified",
+        "host": "<host>",
+        "claimedGitName": "Faheem maintainer"
+      },
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-10T14:17:51.473Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-10T14:20:32.674Z",
+          "note": "راجعت المواصفات: الـ 6 متطلبات والـ 12 معيار مطابقين لطلبي ولإجاباتي على الأسئلة الأربعة. العينة بتتولد بس لما المستخدم يدوس «اسمع» ومتخزنة، والتستات بـ fake. خزن العينات في مجلد البيانات برا Git. موافق.",
+          "provenance": {
+            "via": "console",
+            "identity": "not verified",
+            "host": "<host>",
+            "claimedGitName": "Faheem maintainer"
+          }
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-12-10T14:22:31.711Z",
+      "note": "راجعت الخطة: 8 خطوات بتغطي الإعدادات في SQLite، بناء الـ prompt من غير ما يتغير الافتراضي، كاش العينات في مجلد البيانات برا Git، الصفحة، والتستات. موافق. ملاحظتين: أي smoke test يشتغل على بورت غير 4700 (السيرفر الأصلي شغال عليه)، ومفيش تست يوصل لمولد العينات الحقيقي.",
+      "provenance": {
+        "via": "console",
+        "identity": "not verified",
+        "host": "<host>",
+        "claimedGitName": "Faheem maintainer"
+      },
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-10T14:21:12.743Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-10T14:22:31.711Z",
+          "note": "راجعت الخطة: 8 خطوات بتغطي الإعدادات في SQLite، بناء الـ prompt من غير ما يتغير الافتراضي، كاش العينات في مجلد البيانات برا Git، الصفحة، والتستات. موافق. ملاحظتين: أي smoke test يشتغل على بورت غير 4700 (السيرفر الأصلي شغال عليه)، ومفيش تست يوصل لمولد العينات الحقيقي.",
+          "provenance": {
+            "via": "console",
+            "identity": "not verified",
+            "host": "<host>",
+            "claimedGitName": "Faheem maintainer"
+          }
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-10T14:22:31.711Z"
+}

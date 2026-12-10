@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:09:45.127Z",
+      "finishedAt": "2026-12-09T23:09:49.150Z",
+      "verifiedAt": "2026-12-09T23:09:49.150Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "npx tsc -p tsconfig.json --noEmit",
+      "executionMode": "argv",
+      "executable": "npx",
+      "args": [
+        "tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "displayCommand": "npx tsc -p tsconfig.json --noEmit",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-09T23:09:49.533Z",
+      "finishedAt": "2026-12-09T23:09:51.634Z",
+      "verifiedAt": "2026-12-09T23:09:51.634Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "npm run build",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "displayCommand": "npm run build",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:09:52.018Z",
+      "finishedAt": "2026-12-09T23:09:54.074Z",
+      "verifiedAt": "2026-12-09T23:09:54.074Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "node <scratch>/early.mjs",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "<scratch>/early.mjs"
+      ],
+      "displayCommand": "node <scratch>/early.mjs",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:09:54.547Z",
+      "finishedAt": "2026-12-09T23:10:09.788Z",
+      "verifiedAt": "2026-12-09T23:10:09.788Z",
+      "log": "V-004-verification.log"
+    },
+    {
+      "id": "V-005",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:10:42.190Z",
+      "finishedAt": "2026-12-09T23:10:46.328Z",
+      "verifiedAt": "2026-12-09T23:10:46.328Z",
+      "log": "V-005-verification.log"
+    },
+    {
+      "id": "V-006",
+      "command": "npx tsc -p tsconfig.json --noEmit",
+      "executionMode": "argv",
+      "executable": "npx",
+      "args": [
+        "tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "displayCommand": "npx tsc -p tsconfig.json --noEmit",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:10:46.646Z",
+      "finishedAt": "2026-12-09T23:10:48.587Z",
+      "verifiedAt": "2026-12-09T23:10:48.587Z",
+      "log": "V-006-verification.log"
+    },
+    {
+      "id": "V-007",
+      "command": "npm run build",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "displayCommand": "npm run build",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:10:48.984Z",
+      "finishedAt": "2026-12-09T23:10:50.718Z",
+      "verifiedAt": "2026-12-09T23:10:50.718Z",
+      "log": "V-007-verification.log"
+    },
+    {
+      "id": "V-008",
+      "command": "node <scratch>/early.mjs",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "<scratch>/early.mjs"
+      ],
+      "displayCommand": "node <scratch>/early.mjs",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T23:10:51.132Z",
+      "finishedAt": "2026-12-09T23:11:06.441Z",
+      "verifiedAt": "2026-12-09T23:11:06.441Z",
+      "log": "V-008-verification.log"
+    }
+  ]
+}
