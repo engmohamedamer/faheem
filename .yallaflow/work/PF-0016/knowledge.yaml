@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "The page lets go of the microphone only through release() in web/src/useFaheem.ts (stop, lost server connection, unmount, or a server error with ended: true), and start() ignores a second call while a mic is open or opening. Mute keeps the browser mic open but sends only silence, because the Live session expects a continuous stream.",
+      "evidence": [
+        "web/src/useFaheem.ts",
+        "web/src/audio/engine.ts"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-24T23:49:40.605Z",
+      "factId": "CTX-0022",
+      "promotedAt": "2026-12-24T23:49:41.728Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-24T23:49:41.728Z",
+  "reviewedAt": "2026-12-24T23:49:41.728Z"
+}

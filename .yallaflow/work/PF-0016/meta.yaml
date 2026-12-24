@@ -1,0 +1,43 @@
+{
+  "id": "PF-0016",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "The microphone sometimes stays open although the page shows it as muted or stopped",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-24T23:45:57.521Z",
+  "updatedAt": "2026-12-24T23:49:43.401Z",
+  "title": "The microphone sometimes stays open although the page shows it as muted or stopped",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-24T23:45:57.541Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-24T23:49:43.401Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

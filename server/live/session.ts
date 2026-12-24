@@ -49,7 +49,7 @@ export class LiveBridge {
   ui = (event: string, data: unknown) => { this.send({ type: 'ui', event, data }); this.deps.onUi?.(event, data); };
 
   async start() {
-    if (!config.geminiKey) { this.send({ type: 'error', message: 'GEMINI_API_KEY مش موجود (حطه في .env أو ~/.config/faheem/secrets.env)' }); return; }
+    if (!config.geminiKey) { this.send({ type: 'error', message: 'GEMINI_API_KEY مش موجود (حطه في .env أو ~/.config/faheem/secrets.env)', ended: true }); return; }
     const ai = new GoogleGenAI({ apiKey: config.geminiKey, httpOptions: { apiVersion: 'v1beta' } });
     this.send({ type: 'state', state: 'connecting' });
     this.ready = false;
@@ -84,7 +84,7 @@ export class LiveBridge {
     for (let attempt = 1; attempt <= 4 && !this.closed; attempt++) {
       try { await this.start(); this.reconnecting = false; return; }
       catch (e: any) {
-        if (attempt === 4) this.send({ type: 'error', message: 'إعادة الاتصال فشلت: ' + (e?.message ?? e) });
+        if (attempt === 4) this.send({ type: 'error', message: 'إعادة الاتصال فشلت: ' + (e?.message ?? e), ended: true }); // ended: the page closes the mic
         else await new Promise(r => setTimeout(r, 500 * 2 ** attempt));
       }
     }

@@ -25,6 +25,14 @@ export function useFaheem() {
     return [...ts.slice(-30), { id: nextId.current++, who, text, final }];
   });
 
+  /** The only way a mic is let go: whenever the page shows it closed, it must really be closed. */
+  const release = useCallback(() => {
+    const open = Boolean(audio.current);
+    audio.current?.stop(); audio.current = null;
+    setMuted(false); setState('idle');
+    return open;
+  }, []);
+
   const connect = useCallback(() => {
     if (ws.current && ws.current.readyState <= 1) return ws.current;
     const s = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live`);
@@ -36,32 +44,36 @@ export function useFaheem() {
       else if (m.type === 'transcript') upsertTurn(m.who, m.text, m.final);
       else if (m.type === 'interrupted') audio.current?.flush();
       else if (m.type === 'tool') setTool(m.name);
-      else if (m.type === 'error') setError(m.message);
+      else if (m.type === 'error') { setError(m.message); if (m.ended) release(); }
       else if (m.type === 'ui') {
         if (m.event === 'plan') setPlan(m.data);
         else if (m.event === 'action') setActions(a => ({ ...a, [m.data.id]: m.data }));
         else setCards(c => [...c.filter(x => x.event !== m.event), { event: m.event, data: m.data, at: Date.now() }].slice(-8));
       }
     };
-    s.onclose = () => { setState('idle'); };
+    s.onclose = () => { if (ws.current === s && release()) setError('الاتصال بالسيرفر اتقطع، فقفلت المايك. دوس «كلّم فهيم» تاني.'); };
     ws.current = s;
     return s;
-  }, []);
+  }, [release]);
 
-  useEffect(() => { connect(); return () => ws.current?.close(); }, [connect]);
+  useEffect(() => { connect(); return () => { const s = ws.current; ws.current = null; s?.close(); release(); }; }, [connect, release]);
 
   const start = useCallback(async () => {
+    if (audio.current) return; // already open or opening: a second mic would escape mute and stop
     setError(null);
+    const a = new AudioEngine();
+    audio.current = a;
+    setMuted(false); setState('connecting');
     const s = connect();
     if (s.readyState !== 1) await new Promise(r => s.addEventListener('open', r, { once: true }));
-    const a = new AudioEngine();
     a.onChunk = (pcm) => { if (s.readyState === 1) s.send(pcm); };
-    try { await a.start(); } catch (e: any) { setError('مفيش إذن للمايك: ' + (e?.message ?? e)); return; }
-    audio.current = a;
+    if (audio.current !== a) return; // stopped while connecting
+    try { if (!await a.start()) return; }
+    catch (e: any) { a.stop(); if (audio.current === a) { release(); setError('مفيش إذن للمايك: ' + (e?.message ?? e)); } return; }
     s.send(JSON.stringify({ type: 'start' })); // the voice comes from «استوديو الشخصية» on the server
-  }, [connect]);
+  }, [connect, release]);
 
-  const stop = useCallback(() => { ws.current?.send(JSON.stringify({ type: 'stop' })); audio.current?.stop(); audio.current = null; setState('idle'); }, []);
+  const stop = useCallback(() => { release(); if (ws.current?.readyState === 1) ws.current.send(JSON.stringify({ type: 'stop' })); }, [release]);
   const say = useCallback((text: string) => ws.current?.send(JSON.stringify({ type: 'text', text })), []);
   const toggleMute = useCallback(() => setMuted(m => { const v = !m; if (audio.current) audio.current.muted = v; return v; }), []);
   const decide = useCallback(async (id: string, verb: 'approve' | 'reject') => {

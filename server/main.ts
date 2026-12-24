@@ -76,7 +76,7 @@ wss.on('connection', (ws, req) => {
       const persona = ext.persona();
       bridge = new LiveBridge(ws, { registry, approvals, prompt: () => systemPrompt({ memory: ext.memoryText(), connected: ext.connected(), persona: ext.persona() }) }, { voice: persona.voice });
       bridges.add(bridge);
-      try { await bridge.start(); const g = ext.greeting(); if (g) setTimeout(() => bridge?.notify(g), 400); } catch (e: any) { ws.send(JSON.stringify({ type: 'error', message: String(e?.message ?? e) })); }
+      try { await bridge.start(); const g = ext.greeting(); if (g) setTimeout(() => bridge?.notify(g), 400); } catch (e: any) { ws.send(JSON.stringify({ type: 'error', message: String(e?.message ?? e), ended: true })); }
     } else if (m.type === 'stop') { if (bridge) bridges.delete(bridge); bridge?.close(); bridge = undefined; ws.send(JSON.stringify({ type: 'state', state: 'idle' })); }
     else if (m.type === 'text' && m.text) bridge?.text(String(m.text));
   });

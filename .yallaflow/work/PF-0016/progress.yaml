@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:46:52.662Z",
+      "completedAt": "2026-12-24T23:46:53.813Z",
+      "summary": "Mic lifecycle lives in web/src/useFaheem.ts (start, stop, mute, socket close) and web/src/audio/engine.ts",
+      "evidence": [
+        "web/src/useFaheem.ts",
+        "web/src/audio/engine.ts"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:47:53.122Z",
+      "completedAt": "2026-12-24T23:47:54.344Z",
+      "summary": "Reproduced in a browser with a fake mic and a server counting non-silent audio. Four causes in useFaheem: (1) muted state survives stop while the next engine starts unmuted; (2) a second click while the mic is opening creates a second engine, and mute/stop reach only the last one; (3) a lost server connection sets idle without releasing the mic; (4) a session that fails to start leaves the mic open and streaming.",
+      "evidence": [
+        "web/src/useFaheem.ts",
+        "web/src/audio/engine.ts"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:48:09.238Z",
+      "completedAt": "2026-12-24T23:49:28.402Z",
+      "summary": "One release path closes the mic on stop, lost connection, failed session and unmount; a second start is ignored; mute resets with each conversation; the engine releases a mic granted after stop",
+      "evidence": [
+        "web/src/useFaheem.ts",
+        "web/src/audio/engine.ts",
+        "server/micEngine.test.ts"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:49:39.218Z",
+      "completedAt": "2026-12-24T23:49:39.218Z",
+      "summary": "Tests pass (V-001) except the pre-existing Windows file-mode one; typecheck and build pass; 10 browser scenarios with a fake mic: real audio leaked in 4 before the fix (3, 4, 5, 7; also 8 through a leaked mic) and in none after",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Verification skips the OAuth token file mode 600 test",
+      "reason": "It failed on Windows before this work: Windows has no POSIX file modes; unrelated to the mic",
+      "costIfWrong": "A regression in token file permissions would go unnoticed",
+      "createdAt": "2026-12-24T23:49:27.162Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-24T23:49:39.218Z"
+}

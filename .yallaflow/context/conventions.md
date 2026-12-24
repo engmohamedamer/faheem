@@ -95,4 +95,18 @@
   - docs/screenshots/README.md (repository @ 3d6b3f5)
   - docs/setup-google.md (repository @ 3d6b3f5)
 
+<!-- yallaflow-fact:CTX-0022 -->
+### CTX-0022 — The page lets go of the microphone only through release() in web/src/useFaheem.ts (stop, lost server connection, unmount, or a server error with ended: true), and start() ignores a second call while a mic is open or opening. Mute keeps the browser mic open but sends only silence, because the Live session expects a continuous stream.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0016
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-24T23:49:41.728Z
+- **Verified:** 2026-12-24T23:49:41.728Z (commit d36948e)
+- **Evidence:**
+  - web/src/useFaheem.ts (repository @ d36948e)
+  - web/src/audio/engine.ts (repository @ d36948e)
+
 <!-- yallaflow-context:end -->
