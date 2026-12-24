@@ -1,0 +1,43 @@
+{
+  "id": "PF-0015",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "development_status cannot launch the yallaflow CLI on Windows",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-24T23:39:59.105Z",
+  "updatedAt": "2026-12-24T23:41:42.485Z",
+  "title": "development_status cannot launch the yallaflow CLI on Windows",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-24T23:39:59.123Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-24T23:41:42.485Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

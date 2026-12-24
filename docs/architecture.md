@@ -67,4 +67,4 @@ Memory search folds Arabic spelling variants and needs no embeddings. The latest
 
 ## YallaFlow status tool
 
-`development_status` (`server/tools/yallaflow.ts`) answers "how far along is your development?". It runs only `yallaflow snapshot --json` and `git log` through `execFile` (no shell, 15 s timeout) in `FAHEEM_YALLAFLOW_PROJECT`, and writes nothing. It needs the `yallaflow` CLI on your PATH; without it the tool returns an error and everything else works.
+`development_status` (`server/tools/yallaflow.ts`) answers "how far along is your development?". It runs only `yallaflow snapshot --json` and `git log` through `execFile` (15 s timeout; on Windows the fixed `yallaflow` command goes through `cmd.exe`, which npm's `.cmd` launcher needs) in `FAHEEM_YALLAFLOW_PROJECT`, and writes nothing. It needs the `yallaflow` CLI on your PATH; without it the tool returns an error and everything else works.

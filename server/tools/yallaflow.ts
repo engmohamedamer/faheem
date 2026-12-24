@@ -5,8 +5,13 @@ import { obj, type Tool } from './registry.ts';
 const run = promisify(execFile);
 
 // Read-only: Faheem reads his own development state. Only `yallaflow snapshot --json` and `git log`
-// run here, through execFile (no shell) with a timeout. Nothing writes to YallaFlow or Git.
+// run here, through execFile with a timeout. Nothing writes to YallaFlow or Git.
 export const READ_ONLY_COMMANDS = [['yallaflow', 'snapshot', '--json'], ['git', 'log']] as const;
+
+/** On Windows npm installs the CLI as yallaflow.cmd, which only cmd.exe can start. The command is a constant: no input reaches it. */
+export function snapshotCommand(platform: string = process.platform): [string, string[]] {
+  return platform === 'win32' ? ['cmd.exe', ['/d', '/s', '/c', 'yallaflow snapshot --json']] : ['yallaflow', ['snapshot', '--json']];
+}
 
 export interface Progress {
   project: string; completion: number; counts: Record<string, number>;
@@ -40,7 +45,8 @@ export function summarize(snap: any, commits: Progress['commits']): Progress {
 export async function readProgress(projectDir: string): Promise<Progress> {
   const opts = { cwd: projectDir, timeout: 15000, maxBuffer: 8 << 20 };
   const [snap, log] = await Promise.all([
-    run('yallaflow', ['snapshot', '--json'], opts),
+    // cmd.exe would otherwise prefer a yallaflow.cmd lying in the project folder over the installed one
+    run(...snapshotCommand(), { ...opts, env: { ...process.env, NoDefaultCurrentDirectoryInExePath: '1' } }),
     run('git', ['log', '-8', '--format=%h%x09%s%x09%cr'], opts).catch(() => ({ stdout: '' })),
   ]);
   const commits = log.stdout.trim().split('\n').filter(Boolean).map(l => { const [hash, subject, when] = l.split('\t'); return { hash, subject, when }; });

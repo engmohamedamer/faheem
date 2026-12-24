@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:40:31.791Z",
+      "completedAt": "2026-12-24T23:40:32.838Z",
+      "summary": "Reproduced: execFile('yallaflow') fails with ENOENT on Windows. Root cause: npm installs the CLI there as yallaflow.cmd, and Node cannot start a .cmd without cmd.exe (direct .cmd gives EINVAL). Running the constant command through cmd.exe returned the real snapshot (15 items, about 4 s).",
+      "evidence": [
+        "server/tools/yallaflow.ts",
+        "server/yallaflow.test.ts"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:40:35.315Z",
+      "completedAt": "2026-12-24T23:40:36.504Z",
+      "summary": "Reproduced: execFile('yallaflow') fails with ENOENT on Windows. Root cause: npm installs the CLI there as yallaflow.cmd, and Node cannot start a .cmd without cmd.exe (direct .cmd gives EINVAL). Running the constant command through cmd.exe returned the real snapshot (15 items, about 4 s).",
+      "evidence": [
+        "server/tools/yallaflow.ts",
+        "server/yallaflow.test.ts"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:40:51.547Z",
+      "completedAt": "2026-12-24T23:41:27.812Z",
+      "summary": "On Windows the constant snapshot command runs through cmd.exe, ignoring any yallaflow.cmd in the project folder; other systems unchanged",
+      "evidence": [
+        "server/tools/yallaflow.ts",
+        "server/yallaflow.test.ts"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-24T23:41:38.606Z",
+      "completedAt": "2026-12-24T23:41:38.606Z",
+      "summary": "All tests but the pre-existing Windows file-mode one pass (V-001); typecheck passes; live question answered from the real snapshot",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Verification skips the OAuth token file mode 600 test",
+      "reason": "It failed on Windows before this work: Windows has no POSIX file modes; unrelated to this fix",
+      "costIfWrong": "A regression in token file permissions would go unnoticed",
+      "createdAt": "2026-12-24T23:41:26.644Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-24T23:41:38.606Z"
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { summarize, readProgress, yallaflowTools } from './tools/yallaflow.ts';
+import { snapshotCommand, summarize, readProgress, yallaflowTools } from './tools/yallaflow.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -20,6 +20,11 @@ test('summarize groups work items by state', () => {
   const p = summarize(snap, []);
   assert.deepEqual([p.done, p.inProgress, p.waiting, p.notStarted].map(x => x.map(i => i.id)), [['PF-0001'], ['PF-0002'], ['PF-0003'], ['PF-0004']]);
   assert.equal(p.done[0].verified, 'PASSED');
+});
+
+test('Windows starts the CLI through cmd.exe with a constant command; other systems start it directly', () => {
+  assert.deepEqual(snapshotCommand('win32'), ['cmd.exe', ['/d', '/s', '/c', 'yallaflow snapshot --json']]);
+  assert.deepEqual(snapshotCommand('linux'), ['yallaflow', ['snapshot', '--json']]);
 });
 
 test('reads the real project state without changing it', async () => {
