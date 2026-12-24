@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Faheem opens new tabs in the user's normal browser when asked, under the agreed safety rules.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Faheem searches the internet and answers by voice with visible sources, within a daily limit.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "Site home pages, sources of the last search, and Google or YouTube searches open straight away in the default browser.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "Any other http or https link opens only after the user approves it through the existing approval gate.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "Anything that is not a plain http or https web link (files, programs, scripts) is refused and never reaches the operating system.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-002",
+      "statement": "Faheem answers a question from a live internet search and the page shows a card with clickable sources.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-002",
+      "statement": "Search is limited to 50 searches a day, after which it is off until the next day.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-24T22:41:15.445Z",
+      "updatedAt": "2026-12-24T22:41:15.445Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-24T22:41:15.445Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-24T22:41:15.445Z"
+}

@@ -11,6 +11,8 @@ import { findConflicts } from './calendarLogic.ts';
 import { todayStr, hhmm, arabicWeekday, fromLocal } from './time.ts';
 import { gmailTools } from './tools/gmail.ts';
 import { proposeTool } from './tools/propose.ts';
+import { browserTools, Sources } from './tools/browser.ts';
+import { searchTools, liveSearch } from './tools/search.ts';
 import { Reminders, Telegram, taskTools } from './tools/tasks.ts';
 import { briefingTools, shouldGreet, dueMeetingAlerts } from './tools/briefing.ts';
 import { loadPersona, savePersona } from './personaSettings.ts';
@@ -103,6 +105,10 @@ export async function extensions({ db, approvals, registry, broadcast }: ExtDeps
     if (url.pathname === '/api/google/disconnect' && req.method === 'POST') { google.disconnect(); json(res, 200, { ok: true }); return true; }
     return false;
   });
+
+  // internet search, and tabs in the user's own browser
+  const sources = new Sources();
+  registry.add(...searchTools(db, sources, liveSearch({ apiKey: config.geminiKey, model: config.searchModel })), ...browserTools(approvals, sources));
 
   // tasks, reminders, Telegram
   const telegram = new Telegram(fetch, db);

@@ -15,7 +15,7 @@ export const STEP_LABEL: Record<string, string> = {
   calendar_day: 'بشوف الـ calendar', find_free_slots: 'بدوّر على وقت فاضي', email_search: 'بدوّر في الإيميلات', email_read: 'بقرا الإيميل',
   propose_actions: 'بجهّز اللي محتاج موافقتك', confirm_action: 'بنفّذ', cancel_action: 'بلغي', save_draft: 'بحفظ draft',
   remember: 'بحفظ في الذاكرة', recall: 'بفتكر', forget: 'بمسح من الذاكرة', development_status: 'بقرا حالة المشروع من YallaFlow',
-  add_task: 'بضيف task', list_tasks: 'بشوف الـ tasks', complete_task: 'بقفل task', set_reminder: 'بظبط تذكير', briefing: 'بجهّز ملخص اليوم',
+  add_task: 'بضيف task', list_tasks: 'بشوف الـ tasks', complete_task: 'بقفل task', set_reminder: 'بظبط تذكير', briefing: 'بجهّز ملخص اليوم', open_tab: 'بفتح tab في المتصفح', web_search: 'بدوّر على النت',
 };
 
 export interface BridgeDeps {

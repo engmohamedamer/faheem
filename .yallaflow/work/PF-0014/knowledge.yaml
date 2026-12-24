@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Internet search (web_search) runs in its own short Gemini Live session on FAHEEM_SEARCH_MODEL (default gemini-2.5-flash-native-audio-latest), separate from the conversation, because a free key can be refused Google Search on the conversation model; the server allows 50 Google queries per local day.",
+      "evidence": [
+        "server/tools/search.ts",
+        "server/config.ts"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-24T22:50:37.608Z",
+      "factId": "CTX-0019",
+      "promotedAt": "2026-12-24T22:51:04.601Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "open_tab opens only plain http/https links in the default browser of the server's machine: short public home pages, last-search sources and Google/YouTube searches open directly; every other link needs the user's approval through the approval gate.",
+      "evidence": [
+        "server/tools/browser.ts"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-24T22:50:38.763Z",
+      "factId": "CTX-0020",
+      "promotedAt": "2026-12-24T22:51:05.965Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-24T22:51:05.965Z",
+  "reviewedAt": "2026-12-24T22:51:05.965Z"
+}

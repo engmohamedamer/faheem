@@ -7,6 +7,7 @@ import { DayTrack, type Day } from './components/DayTrack';
 import { Inbox, EmailCard } from './components/Mail';
 import { TasksCard } from './components/Tasks';
 import { BriefingCard } from './components/Briefing';
+import { SearchCard } from './components/Search';
 import { PersonaStudio } from './components/PersonaStudio';
 
 const STATE_AR: Record<string, string> = { idle: 'نايم', connecting: 'بيصحى…', listening: 'سامعك', thinking: 'بيفكر…', speaking: 'بيتكلم', reconnecting: 'بيرجع يتوصل…' };
@@ -16,7 +17,7 @@ const SERVICE_OF: Record<string, string> = {
   set_reminder: 'Telegram', add_task: 'Tasks', list_tasks: 'Tasks', complete_task: 'Tasks', list_reminders: 'Telegram',
   remember: 'Memory', recall: 'Memory', forget: 'Memory', development_status: 'YallaFlow',
 };
-const KIND_AR: Record<string, string> = { send_email: 'إيميل هيتبعت', create_event: 'معاد جديد في الـ calendar', move_event: 'نقل معاد', cancel_event: 'إلغاء معاد' };
+const KIND_AR: Record<string, string> = { send_email: 'إيميل هيتبعت', create_event: 'معاد جديد في الـ calendar', move_event: 'نقل معاد', cancel_event: 'إلغاء معاد', open_tab: 'لينك هيتفتح في المتصفح' };
 
 export function App() {
   const f = useFaheem();
@@ -59,6 +60,7 @@ export function App() {
   ], [status]);
   const last = f.turns[f.turns.length - 1];
   const cards = [
+    card('search') && <SearchCard key="s" s={card('search')!.data} onClose={() => hide('search')} />,
     card('briefing') && <BriefingCard key="b" b={card('briefing')!.data} onClose={() => hide('briefing')} />,
     card('email') ? <EmailCard key="e" m={card('email')!.data} onClose={() => hide('email')} /> : card('inbox') && <Inbox key="i" data={card('inbox')!.data} onClose={() => hide('inbox')} />,
     (card('tasks') || card('reminders')) && <TasksCard key="t" tasks={card('tasks')?.data} reminders={card('reminders')?.data} onClose={() => hide('tasks', 'reminders')} />,

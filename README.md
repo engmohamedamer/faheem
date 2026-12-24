@@ -11,6 +11,8 @@ Anything with a consequence (sending an email, creating, moving or cancelling an
 - Live voice conversation in Egyptian Arabic. You can interrupt him mid-sentence. You can also type.
 - Gmail: search, read, summarize, save a draft, send a reply in the same thread (after approval).
 - Google Calendar: read the day, find conflicts and free slots, create, move and cancel events (after approval).
+- Internet search: a short spoken answer and a card with its sources, up to 50 Google searches a day.
+- Opens tabs in your browser when you ask. Home pages, search sources and Google or YouTube searches open straight away; any other link waits for your approval.
 - Tasks and reminders. A due reminder shows on the page and, once linked, on Telegram.
 - Personal memory ("remember that I take my coffee black"), stored in a local SQLite database.
 - Personality Studio («استوديو الشخصية»): pick his voice after hearing a sample, his speaking style (calm, playful or formal), the name he calls you, and your own list of things he must never do. See [docs/customize.md](docs/customize.md).
@@ -73,6 +75,7 @@ A key with an empty value in a file counts as not set, so a copied `.env.example
 | `GEMINI_API_KEY` | (required) | Gemini API key |
 | `FAHEEM_LIVE_MODEL` | `gemini-4-live` | Gemini Live model |
 | `FAHEEM_TEXT_MODEL` | `gemini-3.5-flash` | Text model name; read by the config, not used by any tool yet |
+| `FAHEEM_SEARCH_MODEL` | `gemini-2.5-flash-native-audio-latest` | Gemini Live model that runs internet searches |
 | `FAHEEM_VOICE` | `Puck` | Voice used until you save one in «استوديو الشخصية»: Puck, Charon, Fenrir, Orus, Kore, Aoede, Leda, Zephyr |
 | `FAHEEM_USER_NAME` | (empty) | The name Faheem calls you while the Studio's name field is empty. Empty: he uses no name |
 | `FAHEEM_TZ` | `Africa/Cairo` | Time zone for dates and reminders |

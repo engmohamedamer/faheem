@@ -946,7 +946,78 @@
       ],
       "createdAt": "2026-12-10T15:20:13.071Z",
       "updatedAt": "2026-12-10T15:20:13.071Z"
+    },
+    {
+      "id": "CTX-0019",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Internet search (web_search) runs in its own short Gemini Live session on FAHEEM_SEARCH_MODEL (default gemini-2.5-flash-native-audio-latest), separate from the conversation, because a free key can be refused Google Search on the conversation model; the server allows 50 Google queries per local day.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0014",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/tools/search.ts",
+          "contentHash": "sha256:31bf3ac0c16f7e3d1ab9e0b41e5f68684b68fadc70e360cadadc6d295fb4b6a3"
+        },
+        {
+          "type": "repository",
+          "path": "server/config.ts",
+          "contentHash": "sha256:a237df4dd3651f4e245a8093affd221976b2133fdbf1ae97cef9d3b9fc087fe6"
+        }
+      ],
+      "verifiedAt": "2026-12-24T22:51:04.601Z",
+      "verifiedAtCommit": null,
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-24T22:51:04.601Z",
+          "workId": "PF-0014",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-24T22:51:04.601Z",
+      "updatedAt": "2026-12-24T22:51:04.601Z"
+    },
+    {
+      "id": "CTX-0020",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "open_tab opens only plain http/https links in the default browser of the server's machine: short public home pages, last-search sources and Google/YouTube searches open directly; every other link needs the user's approval through the approval gate.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0014",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "server/tools/browser.ts",
+          "contentHash": "sha256:737cd3b16c5c5ee27a147007b5898e1f051d2a560fb04ceb01efb06864a0771b"
+        }
+      ],
+      "verifiedAt": "2026-12-24T22:51:05.965Z",
+      "verifiedAtCommit": null,
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-24T22:51:05.965Z",
+          "workId": "PF-0014",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-24T22:51:05.965Z",
+      "updatedAt": "2026-12-24T22:51:05.965Z"
     }
   ],
-  "updatedAt": "2026-12-10T15:20:13.071Z"
+  "updatedAt": "2026-12-24T22:51:05.965Z"
 }

@@ -94,4 +94,17 @@
   - server/main.ts (repository @ 80321a3)
   - npm test (passed) (runtime, PF-0012 V-001)
 
+<!-- yallaflow-fact:CTX-0020 -->
+### CTX-0020 — open_tab opens only plain http/https links in the default browser of the server's machine: short public home pages, last-search sources and Google/YouTube searches open directly; every other link needs the user's approval through the approval gate.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0014
+- **Knowledge ID:** K-002
+- **Promoted at:** 2026-12-24T22:51:05.965Z
+- **Verified:** 2026-12-24T22:51:05.965Z
+- **Evidence:**
+  - server/tools/browser.ts (repository)
+
 <!-- yallaflow-context:end -->

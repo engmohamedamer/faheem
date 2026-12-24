@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-24T22:41:11.462Z",
+      "completedAt": "2026-12-24T22:41:13.208Z",
+      "summary": "Tools plug in via server/extensions.ts and Registry; consequential actions go through Approvals. Live probes with the user's key on 2026-12-25: gemini-4-live works, but adding googleSearch closes with 1011 quota exceeded (same on gemini-3.8-live and gemini-3.1-flash-live-preview); gemini-2.5-flash-native-audio-latest grounded a real search (13 s, redirect source links) together with a function call. CTX-0010 is partly inaccurate: test mode does not isolate Telegram.",
+      "evidence": [
+        "server/extensions.ts",
+        "server/approvals.ts",
+        "server/live/session.ts"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-24T22:41:23.821Z",
+      "completedAt": "2026-12-24T22:41:24.941Z",
+      "summary": "User approved approach A, the safety rules and a 50/day search limit in chat. Tabs open from the local server in the default browser. Open: how search runs, since gemini-4-live search is refused on the user's current quota; the user decides before the search part is built. Tab opening is independent and goes first."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-24T22:42:15.954Z",
+      "completedAt": "2026-12-24T22:49:56.865Z",
+      "summary": "web_search (separate Live session, sources card, 50 Google queries per local day) and open_tab (safe direct links, approval for the rest) with settings and docs",
+      "evidence": [
+        "server/browser.test.ts",
+        "server/tools/search.ts",
+        "server/tools/browser.ts"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-24T22:50:32.827Z",
+      "completedAt": "2026-12-24T22:51:26.203Z",
+      "summary": "Tests pass (V-005) with 3 pre-existing Windows failures skipped by ruling; typecheck and web build pass; live search, tab opening and approval checked with the user's key",
+      "evidence": [
+        "verification:V-002",
+        "verification:V-005"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-24T22:51:29.844Z",
+      "completedAt": "2026-12-24T22:51:29.844Z",
+      "summary": "All 5 criteria satisfied"
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Verification skips 3 tests that already failed on Windows before this work: OAuth file mode 600, and two that spawn the yallaflow CLI",
+      "reason": "Baseline run before the first edit failed on exactly these 3 (63/66 pass); they are unrelated to search and tabs",
+      "costIfWrong": "A regression in Google token file permissions or development_status would go unnoticed",
+      "createdAt": "2026-12-24T22:49:55.322Z"
+    },
+    {
+      "decision": "Search runs in a separate Live session on FAHEEM_SEARCH_MODEL (default gemini-2.5-flash-native-audio-latest) instead of inside the conversation session",
+      "reason": "gemini-4-live refuses Google Search on the user's current quota (1011); the user chose the older model",
+      "costIfWrong": "Searches take about 10-14 s and break if Google retires the model; the setting can be changed",
+      "createdAt": "2026-12-24T22:49:56.087Z"
+    }
+  ],
+  "history": [
+    {
+      "skill": "verification",
+      "from": "completed",
+      "to": "in_progress",
+      "reason": "Closed citing V-002, which failed because the shell mangled the skip pattern; V-004 is the valid run",
+      "changedAt": "2026-12-24T22:50:59.722Z"
+    }
+  ],
+  "updatedAt": "2026-12-24T22:51:29.844Z"
+}

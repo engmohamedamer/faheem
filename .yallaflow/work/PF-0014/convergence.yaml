@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-24T22:51:27.408Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "verificationRunIds": [
+          "V-005"
+        ]
+      },
+      "summary": "Assessed after V-005 and V-003, live runs with the user's key, and a rendered page check on 2026-12-25.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Home pages, last-search sources and Google/YouTube searches open directly; a real tab opened on Windows with its query intact.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/browser.ts",
+              "contentHash": "sha256:737cd3b16c5c5ee27a147007b5898e1f051d2a560fb04ceb01efb06864a0771b"
+            },
+            {
+              "type": "repository",
+              "path": "server/browser.test.ts",
+              "contentHash": "sha256:158e81865492457c9ce9ebdf1eefec7d40c5c77e3c78ff28109b737569986d4f"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import tsx --test \"--test-skip-pattern=mode 600\" \"--test-skip-pattern=real project state\" \"--test-skip-pattern=pushes a progress card\" server/**/*.test.ts (passed)",
+              "workId": "PF-0014",
+              "verificationRunId": "V-005"
+            },
+            {
+              "type": "runtime",
+              "description": "default browser requested the exact test link"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Other links become a pending action; a live conversation opened one only after a yes.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/browser.ts",
+              "contentHash": "sha256:737cd3b16c5c5ee27a147007b5898e1f051d2a560fb04ceb01efb06864a0771b"
+            },
+            {
+              "type": "repository",
+              "path": "server/approvals.ts",
+              "contentHash": "sha256:702e3c512af73afd340cabff971cbb910a02841f71a495e8c8e34ba042ef57af"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import tsx --test \"--test-skip-pattern=mode 600\" \"--test-skip-pattern=real project state\" \"--test-skip-pattern=pushes a progress card\" server/**/*.test.ts (passed)",
+              "workId": "PF-0014",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Files, scripts, app links and user@ links are refused; the opener uses no shell.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/browser.ts",
+              "contentHash": "sha256:737cd3b16c5c5ee27a147007b5898e1f051d2a560fb04ceb01efb06864a0771b"
+            },
+            {
+              "type": "repository",
+              "path": "server/browser.test.ts",
+              "contentHash": "sha256:158e81865492457c9ce9ebdf1eefec7d40c5c77e3c78ff28109b737569986d4f"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import tsx --test \"--test-skip-pattern=mode 600\" \"--test-skip-pattern=real project state\" \"--test-skip-pattern=pushes a progress card\" server/**/*.test.ts (passed)",
+              "workId": "PF-0014",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Live searches were answered aloud with a numbered source card; the Google results page stands in when Google names no source.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/search.ts",
+              "contentHash": "sha256:31bf3ac0c16f7e3d1ab9e0b41e5f68684b68fadc70e360cadadc6d295fb4b6a3"
+            },
+            {
+              "type": "repository",
+              "path": "web/src/components/Search.tsx",
+              "contentHash": "sha256:a56652d3668ee7520d39f018f9f49820361d6fb844dd10a6825be4d0b047917e"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import tsx --test \"--test-skip-pattern=mode 600\" \"--test-skip-pattern=real project state\" \"--test-skip-pattern=pushes a progress card\" server/**/*.test.ts (passed)",
+              "workId": "PF-0014",
+              "verificationRunId": "V-005"
+            },
+            {
+              "type": "runtime",
+              "description": "live conversation and rendered card"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Every Google query counts against 50 per local day; refused searches never reach Google; it resets the next day.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "server/tools/search.ts",
+              "contentHash": "sha256:31bf3ac0c16f7e3d1ab9e0b41e5f68684b68fadc70e360cadadc6d295fb4b6a3"
+            },
+            {
+              "type": "repository",
+              "path": "server/search.test.ts",
+              "contentHash": "sha256:62ae8cc9f546f5fd38b1e4aeaed4fec0873fa9f386b2f0a863c8035943f19993"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import tsx --test \"--test-skip-pattern=mode 600\" \"--test-skip-pattern=real project state\" \"--test-skip-pattern=pushes a progress card\" server/**/*.test.ts (passed)",
+              "workId": "PF-0014",
+              "verificationRunId": "V-005"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-24T22:51:27.408Z"
+}

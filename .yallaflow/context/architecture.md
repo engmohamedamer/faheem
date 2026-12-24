@@ -50,4 +50,18 @@
   - server/extensions.ts#personaRoute (repository @ 80321a3)
   - bash <scratch>/smoke.sh (passed) (runtime, PF-0012 V-004)
 
+<!-- yallaflow-fact:CTX-0019 -->
+### CTX-0019 — Internet search (web_search) runs in its own short Gemini Live session on FAHEEM_SEARCH_MODEL (default gemini-2.5-flash-native-audio-latest), separate from the conversation, because a free key can be refused Google Search on the conversation model; the server allows 50 Google queries per local day.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0014
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-24T22:51:04.601Z
+- **Verified:** 2026-12-24T22:51:04.601Z
+- **Evidence:**
+  - server/tools/search.ts (repository)
+  - server/config.ts (repository)
+
 <!-- yallaflow-context:end -->

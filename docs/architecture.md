@@ -36,11 +36,18 @@ The model can call these tools, all run on the server:
 | Gmail | `email_search`, `email_read`, `save_draft`, `propose_email` |
 | Approval | `propose_actions` (several proposals at once), `confirm_action`, `cancel_action`, `pending_actions` |
 | Tasks and reminders | `add_task`, `list_tasks`, `complete_task`, `set_reminder`, `list_reminders`, `cancel_reminder` |
+| Internet | `web_search`, `open_tab` |
 | Memory | `remember`, `recall`, `forget` |
 | Briefing | `briefing` |
 | Project status | `development_status` |
 
 Google calls use plain `fetch` against the Gmail and Calendar REST APIs (`server/google/oauth.ts`, `server/tools/gmail.ts`, `server/tools/calendar.ts`). OAuth is the installed-app flow with a loopback redirect and PKCE.
+
+## Internet search and tabs
+
+`web_search` (`server/tools/search.ts`) opens one short, separate Live session on `FAHEEM_SEARCH_MODEL` with Google Search, takes its text answer and sources, and closes it. It is separate because a free key can be refused Google Search on the conversation model (close code 1011, quota). With billing on, you can set another Live model. The server allows 50 Google queries per local day; a failed try counts too. The question goes to Google. A search takes several seconds.
+
+`open_tab` (`server/tools/browser.ts`) asks the operating system to open a link in the default browser of the machine that runs the server. Only plain `http` and `https` links are accepted. Short public home pages, sources of the last search, and Google or YouTube searches open directly; any other link goes through the approval gate, because a link can carry private data out or come from a malicious email.
 
 ## Approval gate
 

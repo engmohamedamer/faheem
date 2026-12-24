@@ -51,6 +51,7 @@ export const config = {
   geminiKey: get('GEMINI_API_KEY'),
   liveModel: get('FAHEEM_LIVE_MODEL', 'gemini-4-live'),
   textModel: get('FAHEEM_TEXT_MODEL', 'gemini-3.5-flash'),
+  searchModel: get('FAHEEM_SEARCH_MODEL') || 'gemini-2.5-flash-native-audio-latest',
   voice: get('FAHEEM_VOICE', 'Puck'),
   // Empty by default: Faheem then talks to you without a name (see live/persona.ts).
   userName: get('FAHEEM_USER_NAME').trim(),

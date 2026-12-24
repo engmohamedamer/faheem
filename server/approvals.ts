@@ -19,19 +19,21 @@ const norm = (s: string) => s.toLowerCase().replace(/[ًٌٍَُِّْـ]/g, '')
 const hasWord = (text: string, words: string[]) => { const t = ` ${norm(text)} `; return words.some(w => t.includes(` ${norm(w)} `)); };
 
 /** Did the user clearly say yes (and not no) in the given utterance(s)? */
-export function spokenApproval(utterances: string[]): { ok: boolean; evidence: string } {
+export function spokenApproval(utterances: string[], extraYes: string[] = []): { ok: boolean; evidence: string } {
   const text = utterances.join(' ').trim();
   if (!text) return { ok: false, evidence: '' };
   if (hasWord(text, NO) && !hasWord(text, ['تمام', 'ابعت', 'ابعته', 'احجز', 'احجزه', 'أيوه', 'ايوه', 'موافق'])) return { ok: false, evidence: text };
-  return { ok: hasWord(text, YES), evidence: text };
+  return { ok: hasWord(text, [...YES, ...extraYes]), evidence: text };
 }
 
 export class Approvals {
   private executors = new Map<string, Executor>();
+  private yesWords = new Map<string, string[]>();
   private userSpeech: { at: number; text: string }[] = [];
   constructor(private db: DB, private onChange: (a: Action) => void = () => {}) {}
 
-  register(kind: string, ex: Executor) { this.executors.set(kind, ex); }
+  /** yes: extra words that approve this kind only («افتحه» opens a tab but must never send an email) */
+  register(kind: string, ex: Executor, yes: string[] = []) { this.executors.set(kind, ex); this.yesWords.set(kind, yes); }
 
   /** Called with every finished user utterance (from the Live input transcription). */
   heard(text: string, at = Date.now()) {
@@ -63,7 +65,7 @@ export class Approvals {
     if (!a) return { ok: false, error: 'مفيش action بالرقم ده.' };
     if (a.status !== 'pending') return { ok: false, error: `الـ action ده حالته ${a.status}.` };
     const said = this.userSpeech.filter(u => u.at >= a.created_at).map(u => u.text);
-    const v = spokenApproval(said.slice(-2));
+    const v = spokenApproval(said.slice(-2), this.yesWords.get(a.kind));
     // The question was already asked with the proposal: telling the model to ask again made it repeat the
     // proposal in a loop. The refusal tells it to stay quiet, and the Live bridge mutes it until the user speaks.
     if (!v.ok) return { ok: false, code: AWAITING_USER, error: 'المستخدم لسه ما وافقش بصوته بعد الاقتراح. إنت سألته خلاص: متكررش الاقتراح ولا السؤال ومتقولش حاجة، استنى رده.', heard: v.evidence };
